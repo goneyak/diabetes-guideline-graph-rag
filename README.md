@@ -1,4 +1,4 @@
-# Graph-RAG for Evidence-Based Diabetes Care
+# GP AI — Diabetes Guideline Q&A with Graph-RAG
 
 A healthcare AI research prototype that connects diabetes-related questions to source excerpts using typed entity mentions, then generates an evidence-linked answer with an inspectable graph.
 
