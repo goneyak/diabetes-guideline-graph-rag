@@ -1,0 +1,50 @@
+name: Pilot annotation workbench
+on:
+  push:
+    branches: [fix/pilot-annotation-workbench]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  workbench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 47993025164
+          name: layout-audit
+          path: /tmp/v8-pilot-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48004778563
+          name: v8-extraction-pilot-review
+          path: /tmp/v8-review
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_pilot_annotation_workbench.py'
+      - run: python packages/lambda/src/pilot_annotation_workbench.py --baseline /tmp/v8-pilot-baseline --packet /tmp/v8-review/pilot-manifest.json --review /tmp/v8-review/pilot-review.csv --output /tmp/ada-review.html
+      - name: Verify payload and JavaScript syntax
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          html=Path('/tmp/ada-review.html').read_text()
+          data=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',html,re.S).group(1))
+          assert len(data['rows'])==50 and len(data['images'])==40
+          assert all(r['decision']=='PENDING' for r in data['rows'])
+          assert all(v.startswith('data:image/jpeg;base64,') for v in data['images'].values())
+          Path('/tmp/workbench.js').write_text(re.search(r'<script>\n(.*?)</script>',html,re.S).group(1))
+          PY
+          node --check /tmp/workbench.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ada-review-workbench
+          path: /tmp/ada-review.html
+          if-no-files-found: error

@@ -1,0 +1,71 @@
+name: Graph RAG regression tests
+on:
+  pull_request:
+    paths:
+      - 'packages/lambda/src/guideline_ingestion.py'
+      - 'packages/lambda/src/clinical_layout.py'
+      - 'packages/lambda/src/clinical_glyphs.py'
+      - 'packages/lambda/src/clinical_tables.py'
+      - 'packages/lambda/src/clinical_recommendations.py'
+      - 'packages/lambda/src/clinical_references.py'
+      - 'packages/lambda/src/dataset_review.py'
+      - 'datasets/diabetes_care/**'
+      - 'packages/lambda/src/entity_identity.py'
+      - 'packages/lambda/src/clinical_mentions.py'
+      - 'packages/lambda/src/clinical_assertions.py'
+      - 'packages/lambda/src/ontology_design_cases.py'
+      - 'packages/lambda/src/pilot_review_gate.py'
+      - 'packages/lambda/src/unified_graph_builder.py'
+      - 'packages/lambda/src/chat_handler.py'
+      - 'packages/lambda/src/load_env.py'
+      - 'packages/lambda/src/requirements.txt'
+      - 'packages/lambda/package.json'
+      - 'packages/lambda/src/local_http_server.py'
+      - 'packages/lambda/src/graph_to_neptune.py'
+      - 'packages/lambda/src/direct_neptune_loader.py'
+      - 'packages/lambda/src/graph_processor_handler.py'
+      - 'packages/lambda/tests/**'
+      - 'datasets/diatetic_structured_with_ids.json'
+      - '.github/workflows/a03-ingestion.yml'
+  push:
+    branches: [main, 'fix/**']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.4.2 pymupdf==1.26.5 boto3==1.42.45 gremlinpython==3.7.5
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_*.py'
+  corpus-layout:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.5
+      - run: python packages/lambda/src/guideline_ingestion.py prepare --output-dir /tmp/gpai-layout-audit
+      - name: Summarize real corpus (no LLM)
+        if: always()
+        run: python packages/lambda/tests/report_layout_corpus.py /tmp/gpai-layout-audit
+      - name: Verify real source-pinned glyph corrections
+        run: python packages/lambda/tests/verify_real_glyphs.py /tmp/gpai-layout-audit
+      - name: Verify source-pinned rotated table grids
+        run: python packages/lambda/tests/verify_rotated_tables.py /tmp/gpai-layout-audit
+      - name: Verify visual recommendation candidates
+        run: python packages/lambda/tests/verify_recommendation_regions.py /tmp/gpai-layout-audit
+      - name: Verify bibliography boundary regression
+        run: python packages/lambda/tests/verify_reference_boundaries.py /tmp/gpai-layout-audit
+      - name: Generate page-level review packet (no LLM)
+        run: python packages/lambda/src/dataset_review.py --output-dir /tmp/gpai-layout-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-audit
+          path: /tmp/gpai-layout-audit/
+          if-no-files-found: warn

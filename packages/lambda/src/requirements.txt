@@ -1,0 +1,19 @@
+# Supported local Python runtime: 3.12 (verified by runtime-install CI).
+# AWS / Neptune
+boto3==1.42.45
+gremlinpython==3.7.5
+
+# Google Gen AI SDK (from google import genai)
+google-genai==1.61.0
+
+# Local graph and ingestion
+networkx==3.4.2
+pymupdf==1.26.5
+
+# Existing research/visualization utilities; Python 3.12-compatible versions.
+numpy==1.26.4
+scikit-learn==1.4.2
+nltk==3.9.1
+matplotlib==3.9.4
+seaborn==0.13.2
+glob2==0.7

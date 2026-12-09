@@ -1,0 +1,37 @@
+name: Docling prose candidate corpus
+on:
+  push:
+    branches: [audit/docling-body-candidates]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install docling==2.148.0 pymupdf==1.26.5 networkx==3.4.2
+      - run: python -m pip freeze > /tmp/docling-corpus-dependencies.txt
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_*.py'
+      - name: Generate V8 native baseline
+        run: python packages/lambda/src/guideline_ingestion.py prepare --output-dir /tmp/docling-native-baseline
+      - name: Build experimental prose candidates
+        run: python packages/lambda/tests/docling_body_corpus.py --baseline /tmp/docling-native-baseline --output /tmp/docling-candidate-corpus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docling-candidate-corpus
+          path: |
+            /tmp/docling-candidate-corpus/
+            /tmp/docling-corpus-dependencies.txt
+          if-no-files-found: warn

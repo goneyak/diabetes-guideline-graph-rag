@@ -1,0 +1,37 @@
+name: Open-source Docling CPU pilot
+on:
+  push:
+    branches: [audit/docling-cpu-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU runtime
+        run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - name: Install pinned parser
+        run: python -m pip install docling==2.148.0 pymupdf==1.26.5
+      - name: Record resolved dependencies
+        run: python -m pip freeze > /tmp/docling-dependencies.txt
+      - name: Run six-page pilot (no paid model APIs)
+        run: python packages/lambda/tests/docling_cpu_pilot.py --output /tmp/docling-pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docling-cpu-pilot
+          path: |
+            /tmp/docling-pilot/
+            /tmp/docling-dependencies.txt
+          if-no-files-found: warn

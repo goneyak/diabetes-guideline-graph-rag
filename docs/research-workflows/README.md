@@ -1,0 +1,5 @@
+# Archived research workflow definitions
+
+These text files preserve the original experimental workflow definitions for historical reproducibility; they are not active GitHub Actions and should not be restored to a public repository without rights review. The corpus-layout job and nine specialized workflows previously processed or retrieved historical source materials or derived artifacts. The active offline regression workflow runs synthetic/unit checks only; its full-corpus drug test is explicitly skipped unless a local researcher sets RUN_AUTHORIZED_REAL_CORPUS=1 with an authorized copy in place. A missing authorized input then fails rather than silently passing.
+
+Existing Actions artifacts, older workflow versions on other refs, and tracked historical data are not removed by this change. No real-corpus validation result is implied. Run research scripts locally with appropriately authorized data; avoid uploading copied source pages or excerpts. Historical workflow run links in the verification record remain historical evidence.

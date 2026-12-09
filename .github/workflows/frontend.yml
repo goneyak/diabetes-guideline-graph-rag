@@ -1,0 +1,32 @@
+name: Frontend build and API contract
+on:
+  pull_request:
+    paths:
+      - 'packages/frontend/**'
+      - 'package-lock.json'
+      - 'package.json'
+      - '.github/workflows/frontend.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/frontend/**'
+      - 'package-lock.json'
+      - 'package.json'
+      - '.github/workflows/frontend.yml'
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --workspace packages/frontend --include-workspace-root=false
+      - run: npm --prefix packages/frontend test -- --watchAll=false --runInBand
+      - run: node --test packages/frontend/tests/env-loader.test.cjs
+      - run: npm --prefix packages/frontend run build

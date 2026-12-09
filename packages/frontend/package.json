@@ -1,0 +1,49 @@
+{
+  "name": "@graph-rag-diabetes/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@csstools/normalize.css": "^12.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-markdown": "^9.0.1",
+    "react-router-dom": "^7.5.0",
+    "react-scripts": "5.0.1",
+    "sanitize.css": "^13.0.0",
+    "web-vitals": "^2.1.4",
+    "cytoscape": "^3.23.1",
+    "cytoscape-panzoom": "^2.1.2",
+    "cytoscape-cose-bilkent": "^4.0.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "start:env": "node ./load-env.js npm start",
+    "build": "react-scripts build",
+    "build:env": "node ./load-env.js npm run build",
+    "test": "react-scripts test",
+    "test:env": "node ./load-env.js npm test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "dotenv": "^16.0.3"
+  }
+}

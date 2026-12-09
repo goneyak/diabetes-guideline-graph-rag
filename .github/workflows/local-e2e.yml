@@ -1,0 +1,36 @@
+name: Local cross-runtime integration
+on:
+  pull_request:
+    paths:
+      - 'packages/lambda/src/**'
+      - 'packages/lambda/tests/local_e2e_smoke.py'
+      - 'packages/frontend/src/**'
+      - 'packages/frontend/tests/local-e2e.mjs'
+      - '.github/workflows/local-e2e.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/lambda/src/**'
+      - 'packages/lambda/tests/local_e2e_smoke.py'
+      - 'packages/frontend/src/**'
+      - 'packages/frontend/tests/local-e2e.mjs'
+      - '.github/workflows/local-e2e.yml'
+permissions:
+  contents: read
+jobs:
+  local-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+      GEMINI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r packages/lambda/src/requirements.txt
+      - run: python packages/lambda/tests/local_e2e_smoke.py

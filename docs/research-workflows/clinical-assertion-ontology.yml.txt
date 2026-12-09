@@ -1,0 +1,36 @@
+name: Clinical assertion ontology design cases
+on:
+  push:
+    branches: [fix/clinical-assertion-ontology]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cases:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 47993025164
+          name: layout-audit
+          path: /tmp/v8-pilot-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48004778563
+          name: v8-extraction-pilot-review
+          path: /tmp/v8-review
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_clinical_assertions.py'
+      - run: python packages/lambda/src/ontology_design_cases.py --baseline /tmp/v8-pilot-baseline --packet /tmp/v8-review/pilot-manifest.json --output /tmp/ontology-design-cases.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ontology-design-cases
+          path: /tmp/ontology-design-cases.json
+          if-no-files-found: error

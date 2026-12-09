@@ -1,0 +1,39 @@
+name: CDK backend package and synth
+on:
+  pull_request:
+    paths:
+      - 'packages/infrastructure/**'
+      - 'packages/lambda/scripts/package_lambda.py'
+      - 'packages/lambda/tests/verify_lambda_assets.py'
+      - 'packages/lambda/src/**'
+      - 'package-lock.json'
+      - '.github/workflows/cdk-backend.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/infrastructure/**'
+      - 'packages/lambda/scripts/package_lambda.py'
+      - 'packages/lambda/src/**'
+      - '.github/workflows/cdk-backend.yml'
+permissions:
+  contents: read
+jobs:
+  package-and-synth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+      GEMINI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python packages/lambda/scripts/package_lambda.py
+      - run: python packages/lambda/tests/verify_lambda_assets.py
+      - run: npm ci --workspace packages/infrastructure --include-workspace-root=false
+      - run: npm --prefix packages/infrastructure run build
+      - run: node packages/infrastructure/tests/check-backend.cjs

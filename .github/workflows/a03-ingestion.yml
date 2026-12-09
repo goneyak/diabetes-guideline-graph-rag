@@ -1,0 +1,24 @@
+name: Graph RAG offline regression tests
+on:
+  pull_request:
+    paths:
+      - 'packages/lambda/**'
+      - '.github/workflows/a03-ingestion.yml'
+  push:
+    branches: [main, 'fix/**']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    env:
+      RUN_AUTHORIZED_REAL_CORPUS: '0'
+      AWS_EC2_METADATA_DISABLED: 'true'
+      GEMINI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.4.2 pymupdf==1.26.5 boto3==1.42.45 gremlinpython==3.7.5
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_*.py'

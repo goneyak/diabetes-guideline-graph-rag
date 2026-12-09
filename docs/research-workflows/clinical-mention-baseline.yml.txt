@@ -1,0 +1,45 @@
+name: Local clinical mention baseline
+on:
+  push:
+    branches: [fix/entity-extraction-baseline]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mention-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 47993025164
+          name: layout-audit
+          path: /tmp/v8-pilot-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48004778563
+          name: v8-extraction-pilot-review
+          path: /tmp/v8-review
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_clinical_mentions.py'
+      - name: Prepare blank independent annotation template
+        run: python packages/lambda/src/clinical_mentions.py --baseline /tmp/v8-pilot-baseline --packet /tmp/v8-review/pilot-manifest.json --review /tmp/v8-review/pilot-review.csv --prepare-gold --output /tmp/entity-gold-template.json
+      - name: Ensure pending source review prevents extraction
+        run: |
+          if python packages/lambda/src/clinical_mentions.py --baseline /tmp/v8-pilot-baseline --packet /tmp/v8-review/pilot-manifest.json --review /tmp/v8-review/pilot-review.csv --output /tmp/pending-predictions.json > /tmp/extraction-gate.log 2>&1; then
+            echo "ERROR: pending source review was bypassed"
+            exit 1
+          fi
+          grep 'Pending decision:' /tmp/extraction-gate.log
+          test ! -e /tmp/pending-predictions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: entity-gold-template
+          path: /tmp/entity-gold-template.json
+          if-no-files-found: error

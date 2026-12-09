@@ -1,0 +1,56 @@
+# Portfolio release and evaluation plan
+
+Status: release review incomplete. Baseline: `422cc886199782f0667aaf1f32e8b233f1fc15e8` (2026-12-09). This is a plan, not evidence that the gates have passed.
+
+## P01 — Attribution and claims
+
+- Original academic work: Georgia Tech Team #178, five-person project, documented in the historical report and poster.
+- Confirm individual original responsibilities, subsequent maintenance contributions, collaborators' publication consent and licensing authority against original records and commit/PR history.
+- Attribute AI-assisted changes accurately; review, testing and design decisions should be documented separately from generated implementation.
+- Keep engineering verification distinct from clinical or retrieval efficacy. See [verification](verification.md).
+
+## P02 — Rights and data isolation (release blocker)
+
+The current public tree contains 17 guideline PDFs (`datasets/diabetes_care/dc25s001.pdf` through `dc25s017.pdf`), 911 historical chunk JSON files, 41 JSON files in `datasets/0521_new_format/`, `datasets/diakg.zip`, a drug-label dataset, generated graph and Gremlin artifacts, notebook, annotation materials and team deliverables. Inventory does not establish ownership, contents or permissions.
+
+- Check article-level reuse terms, written permissions, attribution and restrictions for each source. Consult the publisher's [copyright and reuse policy](https://diabetesjournals.org/journals/pages/license) and [permissions page](https://diabetesjournals.org/journals/pages/reprints-and-permissions). Public accessibility does not establish permission to mirror articles or distribute derived corpora.
+- Inspect chunks, labels, graph properties, generated scripts, notebook outputs, documents, image assets and Actions artifacts for copied text and third-party or team material; record source, terms and disposition.
+- Until resolved, do not distribute additional corpus copies or claim a rights-cleared public release. The owner should consider restricting repository access promptly while review is ongoing. Existing public clones and forks cannot be recalled.
+- Retain authorized research inputs outside the public tree. Replace public defaults with a clearly labeled synthetic corpus and graph; preserve local ingestion for separately acquired authorized inputs, without automatic downloads.
+- The existing regression workflow and several research workflows rely on real source files. Separate offline synthetic tests from opt-in authorized real-corpus checks, including artifact access and retention, before removing tracked inputs from the default branch. Do not report skipped real-corpus checks as passing.
+- Prevent accidental re-addition of local research inputs using ignore rules and a tracked-path/fixture policy. Audit releases, branches, tags, artifacts, historical blobs and secret exposure. History rewriting, visibility changes and deletion of historical research records require explicit owner approval; a deletion commit alone does not remove earlier copies.
+
+## P03 — Retrieval implementation
+
+The current chat path performs typed exact lexical matching and disease aliases, then resolves source excerpts via graph edges. It does not establish an advantage over keyword search or implement clinically validated assertion reasoning.
+
+- First benchmark the unchanged retrieval path.
+- Build reusable typed identity, node-ID and adjacency indices. Maintain ordering, deduplication, excerpt boundaries, abstention and provenance; test indexed results against the original implementation including duplicates, missing nodes and legacy schemas.
+- Measure cold index build, warm query latency, peak memory and parity. No model calls needed for deterministic retrieval tests.
+- Evaluate intent routing only as a separate ablation; do not introduce clinical assertions from co-occurrence. Remove unused intent extraction only after checking API contracts and tests.
+
+## P04 — Comparative evaluation protocol
+
+Use the same authorized corpus, frozen queries, document/chunk IDs, relevance labels, candidate budget and splits for all retrieval methods. Separate entity extraction errors from retrieval errors by reporting controlled entity inputs and end-to-end runs separately.
+
+| Arm | Purpose |
+| --- | --- |
+| BM25 | Lexical baseline |
+| Dense retrieval | Semantic baseline, subject to model/resource approval |
+| Hybrid | Lexical and dense fusion |
+| Existing typed mention graph | Current graph retrieval baseline |
+| Indexed/expanded graph | Proposed changes, with alias and traversal ablations |
+
+Include exact-match, synonym, compositional, multi-evidence and unanswerable queries; synthetic queries establish mechanics only. Real-corpus labels require independent review, uncertainty handling and a leakage check. Report Recall@k, MRR, nDCG, per-category outcomes, latency, index cost and abstention. Fix tie handling and define denominators in advance. Keep identical generation conditions for any answer evaluation; evaluate citation support, factual correctness and abstention separately. Publish negative results and uncertainty. No clinical performance claims from synthetic data. Paid inference, model substitutions and material methodology changes require review.
+
+## P05 — Runtime configuration
+
+Check all model defaults, documentation and tests. Prefer an explicitly configured, available model rather than silently substituting a provider model. Validate offline behavior and failure handling; no paid inference or deployment without approval.
+
+## P06–P07 — Presentation and release
+
+Provide a rights-cleared reproducible demo, architecture overview, verified benchmark results, clear limitations and confirmed personal contribution scope. Release requires rights/attribution clearance, current CI evidence, reproducibility, secret/dependency review (including historical exposure), and no unsupported medical claims. Do not publish patient-identifiable information. No clinical deployment is implied.
+
+## P02a implementation checkpoint
+
+The default regression workflow is separated from historical real-corpus processing; nine specialized research workflow definitions and the original regression definition are preserved as inert text under [research-workflows](research-workflows/README.md). Local full-corpus drug verification is opt-in. Ignore rules protect new untracked input copies, not previously tracked files. Source removal, synthetic demo replacement, existing artifact cleanup, other refs, rights clearance and history review remain open. No new real-corpus run is authorized by this change.

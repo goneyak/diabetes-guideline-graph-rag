@@ -1,0 +1,30 @@
+name: V8 extraction pilot review sample
+on:
+  push:
+    branches: [audit/v8-extraction-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 47993025164
+          name: layout-audit
+          path: /tmp/v8-pilot-baseline
+      - name: Freeze review sample from validated baseline (no LLM)
+        run: python packages/lambda/tests/prepare_v8_extraction_pilot.py --baseline /tmp/v8-pilot-baseline --output /tmp/v8-extraction-pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v8-extraction-pilot-review
+          path: /tmp/v8-extraction-pilot/
+          if-no-files-found: error

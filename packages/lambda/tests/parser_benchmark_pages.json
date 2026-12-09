@@ -1,0 +1,122 @@
+[
+  {
+    "source": "dc25s001.pdf",
+    "page": 1,
+    "reason": "control"
+  },
+  {
+    "source": "dc25s002.pdf",
+    "page": 2,
+    "reason": "table-caption"
+  },
+  {
+    "source": "dc25s002.pdf",
+    "page": 9,
+    "reason": "oversized"
+  },
+  {
+    "source": "dc25s003.pdf",
+    "page": 1,
+    "reason": "control"
+  },
+  {
+    "source": "dc25s004.pdf",
+    "page": 7,
+    "reason": "table-caption"
+  },
+  {
+    "source": "dc25s004.pdf",
+    "page": 8,
+    "reason": "reference-table-header"
+  },
+  {
+    "source": "dc25s004.pdf",
+    "page": 9,
+    "reason": "reference-table-header"
+  },
+  {
+    "source": "dc25s004.pdf",
+    "page": 20,
+    "reason": "reference-start"
+  },
+  {
+    "source": "dc25s004.pdf",
+    "page": 21,
+    "reason": "reference-continuation"
+  },
+  {
+    "source": "dc25s005.pdf",
+    "page": 2,
+    "reason": "oversized"
+  },
+  {
+    "source": "dc25s005.pdf",
+    "page": 7,
+    "reason": "table-caption"
+  },
+  {
+    "source": "dc25s005.pdf",
+    "page": 13,
+    "reason": "oversized"
+  },
+  {
+    "source": "dc25s006.pdf",
+    "page": 2,
+    "reason": "numeric-false-recommendation"
+  },
+  {
+    "source": "dc25s006.pdf",
+    "page": 8,
+    "reason": "table-caption"
+  },
+  {
+    "source": "dc25s008.pdf",
+    "page": 2,
+    "reason": "oversized"
+  },
+  {
+    "source": "dc25s009.pdf",
+    "page": 11,
+    "reason": "table-and-oversized"
+  },
+  {
+    "source": "dc25s010.pdf",
+    "page": 22,
+    "reason": "oversized"
+  },
+  {
+    "source": "dc25s012.pdf",
+    "page": 11,
+    "reason": "reference-boundary"
+  },
+  {
+    "source": "dc25s014.pdf",
+    "page": 1,
+    "reason": "table-cross-reference"
+  },
+  {
+    "source": "dc25s014.pdf",
+    "page": 2,
+    "reason": "rotated-table-glyph"
+  },
+  {
+    "source": "dc25s014.pdf",
+    "page": 3,
+    "reason": "rotated-table-headers"
+  },
+  {
+    "source": "dc25s014.pdf",
+    "page": 4,
+    "reason": "recommendation-boundary"
+  },
+  {
+    "source": "dc25s015.pdf",
+    "page": 3,
+    "reason": "table-caption"
+  },
+  {
+    "source": "dc25s017.pdf",
+    "page": 1,
+    "reason": "control"
+  }
+]

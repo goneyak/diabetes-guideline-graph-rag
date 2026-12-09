@@ -1,0 +1,32 @@
+name: Pilot subset review gate
+on:
+  push:
+    branches: [audit/pilot-review-gate]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 47993025164
+          name: layout-audit
+          path: /tmp/v8-pilot-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48004778563
+          name: v8-extraction-pilot-review
+          path: /tmp/v8-review
+      - run: python -m unittest discover -s packages/lambda/tests -p 'test_pilot_review_gate.py'
+      - name: Verify real pending packet cannot release
+        run: python packages/lambda/src/pilot_review_gate.py --baseline /tmp/v8-pilot-baseline --packet /tmp/v8-review/pilot-manifest.json --review /tmp/v8-review/pilot-review.csv --verify-pending

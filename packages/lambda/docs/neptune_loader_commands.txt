@@ -1,0 +1,8 @@
+# Retired Neptune loading instructions
+
+The former instructions incorrectly passed a Gremlin query text file to the
+Neptune CSV bulk loader. Do not use them. The historical
+neptune_gremlin_queries.txt and neptune-manifest.json are not a validated
+bulk-load pair. See local-testing.md for the offline legacy exporter and the
+separate S3 Lambda loader contract. No AWS endpoints or credentials are
+required for offline export. Live loading remains unverified.
