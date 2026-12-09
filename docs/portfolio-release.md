@@ -1,6 +1,6 @@
 # Portfolio release and evaluation plan
 
-Status: release review incomplete. Baseline: `422cc886199782f0667aaf1f32e8b233f1fc15e8` (2026-12-09). This is a plan, not evidence that the gates have passed.
+Status: public code edition already exists; release-rights review remains incomplete. Public main snapshot: `58c49b86c7285f9a37cdf0ab789470e8e27c9b74` (2026-12-09). This is a plan, not certification.
 
 ## P01 — Attribution and claims
 
@@ -11,13 +11,13 @@ Status: release review incomplete. Baseline: `422cc886199782f0667aaf1f32e8b233f1
 
 ## P02 — Rights and data isolation (release blocker)
 
-The current public tree contains 17 guideline PDFs (`datasets/diabetes_care/dc25s001.pdf` through `dc25s017.pdf`), 911 historical chunk JSON files, 41 JSON files in `datasets/0521_new_format/`, `datasets/diakg.zip`, a drug-label dataset, generated graph and Gremlin artifacts, notebook, annotation materials and team deliverables. Inventory does not establish ownership, contents or permissions.
+The earlier private research tree contained 17 guideline PDFs, historical chunks and annotations, drug-label data, generated graphs and team deliverables. The current public main tree contains 157 tracked files and excludes those corpus directories and original team materials. A sample graph CSV remains in `packages/lambda/examples/`; provenance and rights for code, documentation, fixtures and any embedded excerpts still require confirmation. This is a current-tree inventory, not a full-history or artifact clearance.
 
 - Check article-level reuse terms, written permissions, attribution and restrictions for each source. Consult the publisher's [copyright and reuse policy](https://diabetesjournals.org/journals/pages/license) and [permissions page](https://diabetesjournals.org/journals/pages/reprints-and-permissions). Public accessibility does not establish permission to mirror articles or distribute derived corpora.
 - Inspect chunks, labels, graph properties, generated scripts, notebook outputs, documents, image assets and Actions artifacts for copied text and third-party or team material; record source, terms and disposition.
 - Until resolved, do not distribute additional corpus copies or claim a rights-cleared public release. The owner should consider restricting repository access promptly while review is ongoing. Existing public clones and forks cannot be recalled.
 - Retain authorized research inputs outside the public tree. Replace public defaults with a clearly labeled synthetic corpus and graph; preserve local ingestion for separately acquired authorized inputs, without automatic downloads.
-- The existing regression workflow and several research workflows rely on real source files. Separate offline synthetic tests from opt-in authorized real-corpus checks, including artifact access and retention, before removing tracked inputs from the default branch. Do not report skipped real-corpus checks as passing.
+- Historical research workflows rely on real source files; the public edition has offline regression CI. Separate offline synthetic tests from opt-in authorized real-corpus checks, including artifact access and retention, before removing tracked inputs from the default branch. Do not report skipped real-corpus checks as passing.
 - Prevent accidental re-addition of local research inputs using ignore rules and a tracked-path/fixture policy. Audit releases, branches, tags, artifacts, historical blobs and secret exposure. History rewriting, visibility changes and deletion of historical research records require explicit owner approval; a deletion commit alone does not remove earlier copies.
 
 ## P03 — Retrieval implementation
@@ -53,4 +53,4 @@ Provide a rights-cleared reproducible demo, architecture overview, verified benc
 
 ## P02a implementation checkpoint
 
-The default regression workflow is separated from historical real-corpus processing; nine specialized research workflow definitions and the original regression definition are preserved as inert text under [research-workflows](research-workflows/README.md). Local full-corpus drug verification is opt-in. Ignore rules protect new untracked input copies, not previously tracked files. Source removal, synthetic demo replacement, existing artifact cleanup, other refs, rights clearance and history review remain open. No new real-corpus run is authorized by this change.
+The public edition has separate initial Git history and a corpus-excluded main tree. The default regression workflow is separated from historical corpus processing; research workflow definitions are preserved as inert text in [research-workflows](research-workflows/README.md). The initial public commit passed five engineering workflows; later documentation changes passed offline regression (see [verification](verification.md)). Rights clearance, standalone synthetic demo, other refs/artifact review and full-history secret/dependency checks remain open. No new real-corpus run is authorized.
