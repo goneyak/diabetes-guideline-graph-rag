@@ -1,20 +1,19 @@
 # Verification and remaining limitations
 
-Audit snapshot: 2026-12-08, baseline of this documentation update [4b3f345](https://github.com/goneyak/graph-rag-llm-diabetes/commit/4b3f345143bc57ab509e9cbc1d3610d04a5d3f73). Evidence below distinguishes measured checks from claims not established by testing.
+Public-edition audit snapshot: 2026-12-09, main commit `58c49b86c7285f9a37cdf0ab789470e8e27c9b74`. The original team repository and its historical audit are retained privately. This page distinguishes independently accessible public CI from historical research records.
 
 ## Engineering verification
 
-PR [#34](https://github.com/goneyak/graph-rag-llm-diabetes/pull/34) was merged after all five applicable workflows passed on head `c11fd37910f594ab5d036c609eee35ef16210e9a`.
-
-| Workflow | Evidence | Scope |
+| Workflow | Public evidence | Commit |
 | --- | --- | --- |
-| Graph RAG regression | [48060953548](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/48060953548) | Unit tests and targeted real-corpus parser checks |
-| Python runtime installation | [48060953717](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/48060953717) | Installed SDKs, pip check, imports, local server smoke |
-| CDK backend package and synth | [48060953537](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/48060953537) | Lambda packaging/import and backend synthesis, no deploy |
-| Frontend build and API contract | [48060953631](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/48060953631) | Node 22, frontend tests/build |
-| Local cross-runtime integration | [48060953682](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/48060953682) | Actual PDF extraction (synthetic source), graph serialization, loopback HTTP, JS API module and PDF digest; Gemini mocked |
+| Graph RAG offline regression tests | [48219316573](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48219316573) | `58c49b86` |
+| Graph RAG offline regression tests | [48199884831](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48199884831) | `b8cf9013` |
+| Python runtime installation smoke | [48199884991](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48199884991) | `b8cf9013` |
+| CDK backend package and synth | [48199884697](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48199884697) | `b8cf9013` |
+| Frontend build and API contract | [48199884735](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48199884735) | `b8cf9013` |
+| Local cross-runtime integration | [48199884871](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48199884871) | `b8cf9013` |
 
-These are passing PR checks, not live-system acceptance tests or medical performance measures. See [setup](setup.md) for commands.
+All listed runs succeeded. The five initial public-edition checks ran on the initial public commit; only the offline regression check is established here for the later documentation commit. These are software checks using offline fixtures where applicable, not clinical accuracy, live cloud acceptance, or real-corpus evaluation. See [setup](setup.md).
 
 ## Research evidence
 
@@ -27,20 +26,17 @@ These are passing PR checks, not live-system acceptance tests or medical perform
 
 No clinical precision/recall/F1, retrieval hit rate, answer factuality, clinical utility, or production latency result is claimed without a corresponding validated dataset and run.
 
-## Audit disposition
+The research evidence above is historical: the source corpus and original review materials are not distributed in this edition. Counts are retained as research records, not independently reproduced public benchmarks.
 
-| Area | Merged evidence | Unresolved |
-| --- | --- | --- |
-| A01–A03 data and research | [Defect register](defect-register.md), [#25](https://github.com/goneyak/graph-rag-llm-diabetes/pull/25) | Source review, gold labels, clinical validation, release |
-| A04–A07 runtime/infrastructure | [#26](https://github.com/goneyak/graph-rag-llm-diabetes/pull/26)–[#29](https://github.com/goneyak/graph-rag-llm-diabetes/pull/29) | Live cloud and credentials, dependency audit |
-| A08 chat | [#30](https://github.com/goneyak/graph-rag-llm-diabetes/pull/30) | Real Gemini model and cloud graph provider |
-| A09 graph export / direct execution | [#31](https://github.com/goneyak/graph-rag-llm-diabetes/pull/31), [#32](https://github.com/goneyak/graph-rag-llm-diabetes/pull/32) | Live Neptune parser/engine and v2 adapter |
-| A10 frontend | [#33](https://github.com/goneyak/graph-rag-llm-diabetes/pull/33) | Rendered browser E2E, real upload not implemented |
-| A11 integration | [#34](https://github.com/goneyak/graph-rag-llm-diabetes/pull/34) | Live model, cloud, clinical quality and performance |
+## Remaining work
+
+- Independent source review, gold labels, comparative retrieval and clinical answer evaluation.
+- Live model/cloud verification, dependency and secret review, and rendered browser acceptance.
+- A rights-cleared standalone demo and confirmed collaborator permission to publish and license shared code.
 
 ## Repository hygiene and release blockers
 
-The current tree contains no tracked .env or obvious key-file names (filename inventory only, not a secret scan of file contents or history). Previous audit found environment logging and npm audit findings; rotate previously exposed credentials and perform a dedicated secret/dependency review. Historical generated artifacts are retained rather than deleting evidence or rewriting Git history. Their sizes include approximately 19 MB drug JSON, 26 MB Gremlin text and 28 MB historical graph JSON. Do not execute historical Gremlin examples or treat historical relation visualizations as verified clinical statements. Third-party material and original team-project attribution/rights need review before portfolio redistribution.
+The public main tree at the snapshot contains 157 tracked files. The historical guideline PDFs, chunk and annotation data, drug-label corpus, historical generated graph and Gremlin artifacts, original team report and poster are not present in that tree. The sample graph CSV under `packages/lambda/examples/` still requires provenance confirmation. This inventory does not establish absence of restricted excerpts in other files, full-history cleanliness, or publication rights. The private historical archive is not public verification evidence. See [release plan](portfolio-release.md).
 
 ## Portfolio interpretation
 
