@@ -118,7 +118,7 @@ npm --prefix packages/frontend run build
 python packages/lambda/tests/local_e2e_smoke.py
 ```
 
-CI additionally checks real dependency installation, targeted real-corpus parsing regressions, and backend CDK package/import/synthesis. See [verification](docs/verification.md) for test evidence and the remaining gaps. A passing workflow is not proof of clinical correctness.
+The initial public edition passed runtime installation, frontend, backend CDK and local integration checks; subsequent documentation commits passed offline regression. Historical real-corpus checks are not current public-edition evidence. See [verification](docs/verification.md) for exact commits and remaining gaps. A passing workflow is not proof of clinical correctness.
 
 ## Repository map
 
