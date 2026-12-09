@@ -4,7 +4,7 @@ A diabetes guideline research assistant that retrieves evidence through typed cl
 
 **Research question:** Can a graph of typed mentions improve evidence retrieval over conventional text search without turning entity co-occurrence into unsupported clinical claims? The current implementation establishes a conservative retrieval baseline; comparative retrieval and clinical accuracy have not yet been measured.
 
-**Project origin:** Georgia Tech, Team #178 (Jad Mokdad, Mehul Goenka, Huu Khue Pham, Sriya Shabadu and Goyeun Yun). This public code edition is distinct from the original team deliverables and history, which are preserved privately. The capabilities described here are collaborative project outcomes; the [verification record](docs/verification.md) distinguishes subsequent engineering work. Individual task ownership has not been independently established.
+**Project origin:** Georgia Tech, Team #178 (five-member team project). This public code edition is distinct from the original team deliverables and history, which are preserved privately. The capabilities described here are collaborative project outcomes; the [verification record](docs/verification.md) distinguishes subsequent engineering work. Individual task ownership has not been independently established.
 
 ## What the system demonstrates
 
