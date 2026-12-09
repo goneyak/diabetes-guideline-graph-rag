@@ -1,14 +1,10 @@
 # GP AI — Diabetes Guideline Q&A with Graph-RAG
 
-A healthcare AI research prototype that connects diabetes-related questions to source excerpts using typed entity mentions, then generates an evidence-linked answer with an inspectable graph.
+A diabetes guideline research assistant that retrieves evidence through typed clinical entity mentions, then presents source excerpts, an LLM-generated response and an inspectable evidence subgraph. The goal is to make the retrieval path visible, rather than treating a generated answer or a graph edge as clinical evidence on its own.
 
 **Research question:** Can a graph of typed mentions improve evidence retrieval over conventional text search without turning entity co-occurrence into unsupported clinical claims? The current implementation establishes a conservative retrieval baseline; comparative retrieval and clinical accuracy have not yet been measured.
 
-## Project origin and contribution scope
-
-This repository originated as a five-person Georgia Tech team project (Team #178). The original team report, poster and development history are kept in a private archive repository. This public edition starts a new history and contains the code and documentation only; subsequent engineering and verification work is described in the [verification record](docs/verification.md).
-
-The capabilities below describe the repository as a whole, not exclusive individual authorship. Original individual responsibilities and the attribution of later changes require confirmation against project records and contribution history; no unsupported personal ownership claims are made.
+**Project origin:** Georgia Tech, Team #178 (Jad Mokdad, Mehul Goenka, Huu Khue Pham, Sriya Shabadu and Goyeun Yun). This public code edition is distinct from the original team deliverables and history, which are preserved privately. The capabilities described here are collaborative project outcomes; the [verification record](docs/verification.md) distinguishes subsequent engineering work. Individual task ownership has not been independently established.
 
 ## What the system demonstrates
 
@@ -19,7 +15,7 @@ The capabilities below describe the repository as a whole, not exclusive individ
 
 [Architecture](docs/architecture.md) · [Setup](docs/setup.md) · [Verification](docs/verification.md) · [Data rights and release plan](docs/portfolio-release.md)
 
-Research and educational prototype only; not clinically validated or intended for patient-specific decisions. This public edition does not include third-party guideline PDFs, text chunks or graphs derived from them, or the original team report and poster (see [Data not included](#data-not-included)).
+Research prototype, not clinically validated or intended for patient-specific decisions. The [public edition excludes the source corpus and derived graphs](#data-not-included).
 
 ## Evaluation status
 
@@ -30,6 +26,14 @@ Research and educational prototype only; not clinically validated or intended fo
 | 50 frozen review candidates | A review protocol; no completed independent source review established |
 
 No measured comparative retrieval performance, clinical answer accuracy, live-model performance or production latency is claimed. Detailed experiment counts and evidence links are retained in [verification](docs/verification.md). The [portfolio release plan](docs/portfolio-release.md) defines the benchmark and release gates.
+
+## Knowledge engineering decisions
+
+**Mentions are not clinical assertions.** A guideline chunk mentioning a disease and a drug does not establish that the drug treats the disease. The runtime follows typed MENTIONS and CONTAINS edges to recover excerpts; the experimental clinical assertion ontology remains separate and review-required.
+
+**Make evidence inspectable.** The schema-v2 graph uses deterministic typed identities, document hashes and source locations. Context selection excludes malformed or conflicting provenance, ranks excerpts deterministically, and returns a bounded evidence subgraph. This prioritises traceability over an unverified semantic relevance claim.
+
+**Separate research candidates from runtime evidence.** Parser experiments and annotation candidates are not automatically promoted into the chat graph. The local runtime abstains when evidence is absent; upstream model errors remain distinct from evidence-insufficient responses. The [architecture](docs/architecture.md) explains these boundaries.
 
 ## Architecture
 
