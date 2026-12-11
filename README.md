@@ -90,6 +90,22 @@ When no eligible evidence is found, the runtime abstains. Model-service failures
 
 ## Evaluation and results
 
+### Original team research (2025)
+
+The original Team #178 final report (Section 5) reports a question-answering benchmark using 80 text-only sample questions from the MRCP UK SCE in Endocrinology and Diabetes, excluding three image-based questions. Answers were scored against the official answer key.
+
+| System | Reported accuracy |
+| --- | ---: |
+| GP AI (Graph-RAG with Gemini) | 65% |
+| Gemini (no retrieval) | 65% |
+| GPT-4 | 62.5% |
+
+The reported result suggests that graph augmentation preserved aggregate accuracy relative to Gemini while providing inspectable retrieval context. It does not establish superiority over conventional RAG, clinical validity, or a passing result on the full professional examination. The original report and underlying project materials are retained privately; item-level predictions and scoring records have not been located for independent verification. These results have not been reproduced with the revised implementation.
+
+The original team report also records a historical graph with 5,488 nodes and 39,929 edges. These are reported historical inventory counts, not a measurement of the revised schema-v2 graph.
+
+### Subsequent engineering verification
+
 | Evidence | Recorded result | Interpretation |
 | --- | --- | --- |
 | Engineering CI | 5 initial public-edition workflows passed | Installation, regression, frontend contract, CDK packaging and local integration checks |
@@ -101,7 +117,7 @@ The offline integration test exercises real PDF extraction, graph serialization,
 
 **Next research milestone:** compare the existing graph baseline with BM25, dense and hybrid retrieval using the same authorized corpus, frozen queries and independently reviewed relevance labels. Planned measures include Recall@K, MRR, nDCG, latency and abstention.
 
-No comparative retrieval scores, clinical accuracy, live-model performance or production latency have been established. See [verification records and CI links](docs/verification.md) and the [evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol).
+No comparative retrieval scores, independently verified clinical accuracy, live-model performance of the revised implementation or production latency have been established. See [verification records and CI links](docs/verification.md) and the [evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol).
 
 ## Project origin and engineering history
 
