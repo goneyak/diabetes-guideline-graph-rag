@@ -1,82 +1,119 @@
 # GP AI — Diabetes Guideline Q&A with Graph-RAG
 
-A diabetes guideline research assistant that retrieves evidence through typed clinical entity mentions, then presents source excerpts, an LLM-generated response and an inspectable evidence subgraph. The goal is to make the retrieval path visible, rather than treating a generated answer or a graph edge as clinical evidence on its own.
+**Evidence-grounded retrieval and knowledge engineering for clinical guidelines.**
 
-**Research question:** Can a graph of typed mentions improve evidence retrieval over conventional text search without turning entity co-occurrence into unsupported clinical claims? The current implementation establishes a conservative retrieval baseline; comparative retrieval and clinical accuracy have not yet been measured.
+GP AI is a research prototype that connects diabetes guideline passages to typed clinical entities, retrieves relevant evidence for a natural-language question, and presents a generated answer alongside an inspectable evidence subgraph.
 
-**Project origin:** Georgia Tech, Team #178 (five-member team project). This public code edition is distinct from the original team deliverables and history, which are preserved privately. The capabilities described here are collaborative project outcomes; the [verification record](docs/verification.md) distinguishes subsequent engineering work. Individual task ownership has not been independently established.
+The project explores how graph-based retrieval and source provenance can make guideline question answering more transparent.
 
-## What the system demonstrates
+[Architecture](docs/architecture.md) · [Quickstart](#quickstart) · [Evaluation](#evaluation-and-results) · [Verification](docs/verification.md)
 
-- **Evidence retrieval:** typed lexical matching, disease alias expansion and graph traversal from entity mentions to source excerpts.
-- **Traceability:** document hashes and character offsets in the schema-v2 research graph, with evidence links and an inspectable subgraph.
-- **Conservative clinical semantics:** a mention is not proof of treatment, causality or diagnosis; no-evidence cases abstain.
-- **Engineering verification:** response validation, regression tests and a local cross-runtime integration check using a synthetic PDF and mocked model responses.
+`Python` · `Gemini` · `React` · `Cytoscape.js` · `AWS CDK (experimental)`
 
-[Architecture](docs/architecture.md) · [Setup](docs/setup.md) · [Verification](docs/verification.md) · [Data rights and release plan](docs/portfolio-release.md)
+## Problem and research objective
 
-Research prototype, not clinically validated or intended for patient-specific decisions. The [public edition excludes the source corpus and derived graphs](#data-not-included).
+Clinical guidelines contain recommendations whose interpretation depends on the disease, intervention, patient population and surrounding conditions. Finding the relevant passages is only part of the problem: a system must also preserve the context and identify where its evidence came from.
 
-## Evaluation status
+This project investigates whether a graph of typed clinical mentions can improve evidence retrieval over conventional text search while preserving source context and avoiding unsupported clinical relationships.
 
-| Evidence | What it establishes |
+The implemented system is a conservative graph-retrieval baseline. Comparative retrieval effectiveness remains an open research question.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    subgraph Offline["Offline knowledge engineering"]
+        A["Guideline PDFs"] --> B["Layout-aware document extraction"]
+        B --> C["Source review and annotation research"]
+        C -. "Review required before promotion" .-> D["Graph builder"]
+        F["Historical annotations and structured records"] --> D
+        D --> E["Graph JSON · schema v2"]
+    end
+    subgraph Runtime["Local Graph-RAG runtime"]
+        Q["User question"] --> G["Gemini entity extraction"]
+        G --> H["Typed lexical matching and alias expansion"]
+        E --> H
+        J["Compatible historical graph JSON"] --> H
+        H --> I["Graph traversal and source excerpt selection"]
+        I --> K["Gemini answer generation"]
+        I --> L["Evidence subgraph"]
+        K --> M["React chat interface"]
+        L --> M
+    end
+```
+
+The local runtime uses an in-memory graph rather than vector search or a remote graph database. The experimental AWS CDK infrastructure and legacy Neptune loader are separate from the implemented chat path; Neptune is not connected to the deployed chat Lambda. New V8 extraction and assertion-ontology research outputs are not automatically promoted into the runtime graph.
+
+## Key engineering decisions
+
+| Component | Approach |
 | --- | --- |
-| Five applicable CI workflows passed on the recorded integration PR | Offline engineering and cross-runtime contract checks, not clinical accuracy |
-| Five parsers completed 120 targeted page extractions | Parser execution coverage, not extraction accuracy |
-| 50 frozen review candidates | A review protocol; no completed independent source review established |
+| Document intelligence | Page-bounded extraction, layout and table handling, source-pinned corrections and parser regression checks |
+| Knowledge representation | Type-scoped entity identities, deterministic IDs, directed multigraph and deduplicated evidence |
+| Evidence retrieval | Typed lexical matching, disease alias expansion and traversal through structural graph edges |
+| Provenance | Document hashes, page locations and character offsets where available; conflicting or malformed provenance excluded |
+| Answer generation | Bounded source excerpts, no-evidence abstention and separate handling of upstream model failures |
+| Application | Python HTTP/Lambda handlers, React/Cytoscape visualization and cross-runtime contract testing |
 
-No measured comparative retrieval performance, clinical answer accuracy, live-model performance or production latency is claimed. Detailed experiment counts and evidence links are retained in [verification](docs/verification.md). The [portfolio release plan](docs/portfolio-release.md) defines the benchmark and release gates.
+### Mentions are not clinical assertions
 
-## Knowledge engineering decisions
+A passage mentioning a disease and a medication does not establish a treatment relationship. For example, a statement that an intervention is *not recommended* must not become a positive treatment edge.
 
-**Mentions are not clinical assertions.** A guideline chunk mentioning a disease and a drug does not establish that the drug treats the disease. The runtime follows typed MENTIONS and CONTAINS edges to recover excerpts; the experimental clinical assertion ontology remains separate and review-required.
-
-**Make evidence inspectable.** The schema-v2 graph uses deterministic typed identities, document hashes and source locations. Context selection excludes malformed or conflicting provenance, ranks excerpts deterministically, and returns a bounded evidence subgraph. This prioritises traceability over an unverified semantic relevance claim.
-
-**Separate research candidates from runtime evidence.** Parser experiments and annotation candidates are not automatically promoted into the chat graph. The local runtime abstains when evidence is absent; upstream model errors remain distinct from evidence-insufficient responses. The [architecture](docs/architecture.md) explains these boundaries.
-
-## Architecture
+The runtime therefore retrieves the original text through explicit structural relationships:
 
 ```mermaid
 flowchart LR
-    subgraph Research["Offline research path"]
-        A["Guideline PDFs"] --> B["Layout-aware extraction"]
-        B --> C["Source review gate"]
-        C --> D["Independent mention labels / extraction research"]
-        D -. "Promotion requires review" .-> E["Graph builder"]
-        F["Structured drug-label records"] --> E
-        E --> G["Schema v2 local JSON"]
-    end
-    H["Historical graph JSON"] --> I["Local HTTP API"]
-    G --> I
-    J["React question"] --> I
-    I --> K["Gemini entity / intent extraction"]
-    K --> L["Typed lexical graph lookup"]
-    L --> M["Source excerpt selection"]
-    M --> N["Gemini answer generation"]
-    M --> O["Evidence subgraph"]
-    N --> P["React answer"]
-    O --> P
+    D["Document"] -->|CONTAINS| C["Source chunk"]
+    C -->|MENTIONS| A["Disease entity"]
+    C -->|MENTIONS| B["Medication entity"]
 ```
 
-The local demo expects a graph JSON at `packages/lambda/examples/unified_diabetes_graph.json`, which is not distributed here (see [Data not included](#data-not-included)); a schema-v2 graph can be built separately without overwriting it. The new V8 research artifacts are not promoted into that demo. The cloud CDK stacks and legacy Neptune loader are separate experimental paths, not the current chat retrieval backend.
+An experimental [clinical assertion ontology](docs/clinical-assertion-ontology.md) separately models candidate assertions, including modality, eligibility conditions, evidence grades and treatment sequence. It is not yet part of runtime retrieval.
 
-## Implementation scope
+### Traceability before inference
 
-| Area | Repository capability |
+The runtime ranks eligible excerpts by matched entities and stable chunk identifiers, preserving full excerpt boundaries within a bounded context. It returns an evidence subgraph that can be inspected alongside the answer. This is a deterministic retrieval heuristic, not a validated clinical relevance ranking.
+
+## Example workflow
+
+*Illustrative synthetic scenario, not a recorded live-model result or clinical recommendation.*
+
+| Step | Example |
 | --- | --- |
-| Document processing | Page-bounded extraction, layout analysis, source-pinned corrections and regression checks |
-| Graph modeling | Typed lexical identities, deterministic IDs, directed multigraph, deduplicated edge evidence and provenance |
-| Clinical semantics | Separate experimental assertion-candidate ontology for modality, conditions, evidence grades and sequence |
-| Retrieval | Exact typed lexical matches and disease alias expansions; bounded excerpts linked through CONTAINS and MENTIONS |
-| Answer safety | No-evidence abstention, distinct upstream errors, untrusted-excerpt instructions and exclusion of unsupported legacy predicates |
-| Application | Python HTTP/Lambda handlers, React/Cytoscape interface and cross-runtime CI |
+| Question | Is Example Therapy recommended for Example Condition? |
+| Entity extraction | Disease: Example Condition; medication: Example Therapy |
+| Retrieval | Locate matching entity nodes and traverse to linked source chunks |
+| Evidence | Synthetic passage: “Example therapy is not recommended.” |
+| Response | Generate an answer constrained by the retrieved context and return the evidence subgraph |
 
-The assertion-candidate ontology and mention baseline are separate research modules, not validated runtime clinical relation retrieval.
+When no eligible evidence is found, the runtime abstains. Model-service failures are reported separately. Citation instructions and abstention do not guarantee clinical correctness.
+
+## Evaluation and results
+
+| Evidence | Recorded result | Interpretation |
+| --- | --- | --- |
+| Engineering CI | 5 initial public-edition workflows passed | Installation, regression, frontend contract, CDK packaging and local integration checks |
+| Parser benchmark | 5 engines × 24 targeted pages = 120 completed extractions | Execution coverage and discovery of layout, symbol and rotated-table issues |
+| V8 extraction pilot | 936 candidate chunks; 420 eligible; 50 frozen review items | Historical research and review protocol; independent source review not established |
+| Clinical assertion ontology | 13 candidate types; 7 Silver design cases | Schema design and test cases, not a gold extraction benchmark |
+
+The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. Historical real-corpus research counts are not independently reproduced by this public edition.
+
+**Next research milestone:** compare the existing graph baseline with BM25, dense and hybrid retrieval using the same authorized corpus, frozen queries and independently reviewed relevance labels. Planned measures include Recall@K, MRR, nDCG, latency and abstention.
+
+No comparative retrieval scores, clinical accuracy, live-model performance or production latency have been established. See [verification records and CI links](docs/verification.md) and the [evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol).
+
+## Project origin and engineering history
+
+Originally developed as a five-member Georgia Tech academic project (Team #178). The original team deliverables and history are retained privately; this repository is a separate public code edition.
+
+Subsequent engineering work spans document parsing and review protocols, typed graph identity and provenance, clinical assertion modeling, retrieval safeguards, API contracts, infrastructure packaging and regression testing. These are repository-level outcomes, not claims of sole authorship. Individual original responsibilities and subsequent contributions require attribution against the original records and contribution history.
 
 ## Quickstart
 
-Use **Python 3.12 and Node.js 22**. Commands below run from the repository root; activate the virtual environment before installing Python dependencies.
+### 1. Run the offline integration check
+
+Use **Python 3.12 and Node.js 22**. From the repository root:
 
 ```bash
 python -m venv .venv
@@ -84,64 +121,51 @@ source .venv/bin/activate
 python -m pip install -r packages/lambda/src/requirements.txt
 python -m pip check
 npm ci --workspace packages/frontend --include-workspace-root=false
-```
-
-On Windows, activate the virtual environment using the appropriate shell command. For a no-credential integration check:
-
-```bash
 python packages/lambda/tests/local_e2e_smoke.py
 ```
 
-To use real local chat, create `packages/lambda/.env` from its example and set `GEMINI_API_KEY` and `GEMINI_MODEL` to a model actually available to your account. Real chat uses paid/provider inference where applicable; no model calls are made by the offline integration test. Keep secrets out of frontend variables and version control.
+On Windows, use the appropriate virtual environment activation command. The integration script generates its own synthetic PDF and graph; no Gemini API key, AWS account or original guideline corpus is needed. It is an automated integration check, not an interactive browser demo.
 
-In separate terminals:
+### 2. Run interactive local chat with your own graph
+
+The original demo graph is excluded from this public edition. The historical command `npm run lambda:test` requires `packages/lambda/examples/unified_diabetes_graph.json` and will fail if that file is absent. A standalone synthetic browser demo is not yet provided.
+
+Prepare a compatible graph JSON using authorized source material, following [the setup guide](docs/setup.md#optional-schema-v2-local-graph). Create `packages/lambda/.env` from its example and set `GEMINI_API_KEY` and `GEMINI_MODEL` to a model available to your account. Keep credentials out of frontend variables and version control.
+
+Start the backend with an explicit graph path:
 
 ```bash
-npm run lambda:test
+cd packages/lambda/src
+python load_env.py python local_http_server.py --port 3001 --graph-file /absolute/path/to/graph.json
 ```
+
+In another terminal, from the repository root:
 
 ```bash
 npm --prefix packages/frontend start
 ```
 
-Open the frontend URL printed by the development server. The default runtime config targets `http://localhost:3001/api/chat`; backend health is at `http://localhost:3001/health`. Without credentials, the server can start and chat returns a configuration error rather than pretending to answer.
+Open the frontend URL printed by the development server. The default chat endpoint is `http://localhost:3001/api/chat`; process liveness is at `http://localhost:3001/health`. Live chat requires provider credentials and may incur inference charges.
 
-See [setup](docs/setup.md) for a separate schema-v2 graph, frontend configuration, tests and offline CDK packaging. Do not deploy the cloud stacks as an operational clinical service.
-
-## Verification
-
-```bash
-python -m unittest discover -s packages/lambda/tests -p 'test_*.py'
-CI=true npm --prefix packages/frontend test -- --watchAll=false --runInBand
-node --test packages/frontend/tests/env-loader.test.cjs
-npm --prefix packages/frontend run build
-python packages/lambda/tests/local_e2e_smoke.py
-```
-
-The initial public edition passed runtime installation, frontend, backend CDK and local integration checks; subsequent documentation commits passed offline regression. Historical real-corpus checks are not current public-edition evidence. See [verification](docs/verification.md) for exact commits and remaining gaps. A passing workflow is not proof of clinical correctness.
+For regression tests, frontend builds and experimental CDK packaging, see [setup](docs/setup.md) and [verification](docs/verification.md).
 
 ## Repository map
 
-| Path | Role |
+| Path | Purpose |
 | --- | --- |
-| [packages/lambda/src](packages/lambda/src) | Ingestion, identity, ontology, graph builder, retrieval and HTTP/Lambda code |
-| [packages/lambda/tests](packages/lambda/tests) | Regression, parser benchmark and local integration tests |
-| [packages/frontend](packages/frontend) | React chat, graph visualization and API contract |
+| [packages/lambda/src](packages/lambda/src) | Document ingestion, graph modeling, ontology, retrieval and API |
+| [packages/lambda/tests](packages/lambda/tests) | Regression tests, parser benchmark and local integration |
+| [packages/frontend](packages/frontend) | React chat interface and graph visualization |
 | [packages/infrastructure](packages/infrastructure) | Experimental AWS CDK stacks |
-| [docs](docs) | Architecture, experiments, review protocols and defect register |
-| [packages/lambda/examples](packages/lambda/examples) | Historical local demo and legacy loader samples |
+| [packages/lambda/examples](packages/lambda/examples) | Small sample graph files |
+| [docs](docs) | Architecture, research experiments, evaluation and release records |
 
-## Data not included
+## Limitations, data and licensing
 
-The following are excluded from this public edition and kept privately: the 2025 diabetes guideline PDFs, the text chunks, annotations and graph JSON derived from them, structured drug-label records, the original team report, poster and notebook. Obtain guideline documents from the publisher under its terms and build your own graph with the ingestion and graph-builder code. Offline tests use synthetic fixtures and run without these materials. Documents under `docs/` may still refer to file names from the original corpus as research records.
+- Research prototype; not clinically validated or intended for patient-specific decisions. Generated answers may contain unsupported claims.
+- Independent source review, gold evaluation, live Gemini/browser testing and production performance validation remain outstanding.
+- Cloud chat lacks a deployed graph provider and configured Gemini credentials. Schema-v2 Neptune import/export is blocked; browser upload is not implemented (HTTP 501).
+- The 2025 guideline PDFs, derived chunks, annotations and graphs, structured drug-label records and original team deliverables are excluded. Obtain source materials under the applicable publisher terms.
+- An [Apache-2.0 license file](LICENSE) is present, but rights over original team contributions, remaining fixtures and third-party material have not been fully confirmed. The code license does not grant rights to source materials. Verify permissions before redistribution or commercial use.
 
-## Limitations
-
-- The historical demo is not a clinically reviewed release. New research output requires source review and independent evaluation before promotion.
-- The model may still produce unsupported claims; citation instructions do not constitute automatic clinical verification.
-- Cloud chat has no connected deployed graph provider or configured Gemini credentials. Schema-v2 Neptune import/export remains intentionally blocked.
-- Browser upload is not implemented; the local upload endpoint returns HTTP 501. Live browser, Gemini, Neptune, AWS security and performance validation remain outstanding.
-
-## License and source material
-
-The repository includes an [Apache-2.0 license file](LICENSE); the scope of rights over original team contributions still requires confirmation. Third-party guideline PDFs, drug-label material, excerpts and original project materials may be subject to separate rights and attribution requirements. The code license is not a grant of rights over those materials; verify applicable permissions before redistribution or commercial use. See the [release blockers](docs/portfolio-release.md).
+See the [release plan](docs/portfolio-release.md) for outstanding rights and validation gates.
