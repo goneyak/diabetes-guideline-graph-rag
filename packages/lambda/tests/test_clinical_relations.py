@@ -125,6 +125,22 @@ class ClinicalRelationTests(unittest.TestCase):
                 del edge["evidence"]
         self.assertEqual(chat.build_guideline_context(self.data, {"diseases": [self.disease]})[0], [])
 
+    def test_v2_mention_evidence_must_match_its_own_chunk(self):
+        self.data["schema_version"] = 2
+        for edge in self.data["edges"]:
+            if edge["type"] == "MENTIONS" and edge["source"] != "c2":
+                if edge["source"] == "c0":
+                    edge["evidence"] = [{"review_flags": []}]
+                else:
+                    edge["evidence"] = [
+                        {**r, "chunk_id": "c0"} for r in edge["evidence"]
+                    ]
+        evidence, viz = chat.build_guideline_context(
+            self.data, {"diseases": [self.disease]})
+        self.assertEqual([r["chunk_id"] for r in evidence], ["c2"])
+        self.assertEqual({e["source"] for e in viz["edges"]
+                          if e["type"] == "MENTIONS"}, {"c2"})
+
     def test_conflicting_chunk_source_or_document_hash_is_excluded(self):
         first = next(n for n in self.data["nodes"] if n["id"] == "c0")
         first["source"] = "different.pdf"
