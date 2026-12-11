@@ -33,12 +33,18 @@ npm --prefix packages/lambda test
 
 ## 4. Local Development Flow
 
-1. Install the frontend workspace dependencies.
-2. Install Python requirements for Lambda.
-3. Set environment variables.
-4. Run local Lambda server: `npm run lambda:test`.
-5. Run frontend: `npm --prefix packages/frontend start` (uses runtime config; use the env wrapper only for intentional overrides).
-6. Verify backend health: `http://localhost:3001/health`.
+For a self-contained offline check, run `python packages/lambda/tests/local_e2e_smoke.py` from the repository root after installing the dependencies above.
+
+For interactive local chat, supply a compatible graph JSON built from authorized material. Configure Gemini in the Lambda environment, then start the backend from the repository root:
+
+```bash
+cd packages/lambda/src
+python load_env.py python local_http_server.py --port 3001 --graph-file /absolute/path/to/graph.json
+```
+
+From a second terminal at the repository root, run `npm --prefix packages/frontend start`. Verify backend liveness at `http://localhost:3001/health`.
+
+The historical `npm run lambda:test` command expects the original graph at `packages/lambda/examples/unified_diabetes_graph.json`, which is excluded from the public tree. It is not the default public quickstart.
 
 ## 5. Build Frontend
 
@@ -64,10 +70,11 @@ Rebuild the Lambda assets after runtime source/dependency changes. Generated ass
 
 ```bash
 npm run smoke
-npm run lambda:test
-cd packages/lambda && npm run local:test:json
-cd packages/lambda && npm run local:test:sample
-cd packages/lambda && npm run local:smoke
+npm --prefix packages/lambda test
+python packages/lambda/tests/local_e2e_smoke.py
+
+# Optional sample graph inspection (not a clinical Q&A dataset):
+npm --prefix packages/lambda run local:test:json
 ```
 
 ## Local API boundaries
@@ -92,10 +99,10 @@ Run `python packages/lambda/tests/local_e2e_smoke.py` with Python dependencies a
 
 ## Optional schema-v2 local graph
 
-Build a separate graph from historical annotations (not a reviewed clinical release):
+Build a separate graph from your own authorized annotation and structured drug files (not included in this repository). This is not a reviewed clinical release:
 
 ```bash
-python packages/lambda/src/unified_graph_builder.py --chunks-dir datasets/chunks/diabetes_care --output /tmp/gpai-graph-v2.json
+python packages/lambda/src/unified_graph_builder.py --chunks-dir /absolute/path/to/annotated-chunks --drug-file /absolute/path/to/drug-records.json --output /tmp/gpai-graph-v2.json
 cd packages/lambda/src
 python load_env.py python local_http_server.py --port 3001 --graph-file /tmp/gpai-graph-v2.json
 ```

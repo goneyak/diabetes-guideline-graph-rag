@@ -7,23 +7,18 @@ This document describes local development for the Lambda package after runtime a
 - `src/`: runtime Python handlers and support modules
 - `examples/`: sample graph payloads used for local testing
 - `docs/`: local testing and Neptune helper documents
-- `assets/`: generated graph images
-- `notebooks/`: research notebooks
+Historical research notebooks and generated clinical graph assets are retained in the private research archive rather than this public tree.
 
 ## Start Local API Server
 
-From the repository root:
-
-```bash
-npm run lambda:test
-```
-
-Equivalent direct command:
+For an offline integration check, run `python packages/lambda/tests/local_e2e_smoke.py` from the repository root. For interactive chat, provide a compatible graph built from authorized material:
 
 ```bash
 cd packages/lambda/src
-python load_env.py python local_http_server.py --port 3001 --graph-file ../examples/unified_diabetes_graph.json
+python load_env.py python local_http_server.py --port 3001 --graph-file /absolute/path/to/graph.json
 ```
+
+The historical `npm run lambda:test` command requires the original graph JSON, which is not distributed in the public repository. See the [setup guide](../../../docs/setup.md).
 
 ## Alternate Local Test Inputs
 
@@ -35,7 +30,7 @@ npm run local:test:sample
 
 `local:test:json` uses `examples/sample-graph.json`.
 
-`local:test:sample` uses `examples/sample-graph.csv`.
+`local:test:sample` uses the legacy `examples/sample-graph.csv`; its provenance is under review. These samples are for graph-format inspection, not evidence-grounded clinical chat.
 
 ## Local Endpoints
 
@@ -47,12 +42,7 @@ npm run local:test:sample
 
 ## Environment Variables
 
-Required in `packages/lambda/.env`:
-
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL` (optional, defaults to `gemini-1.5-pro`)
-- `NEPTUNE_ENDPOINT`
-- `NEPTUNE_PORT`
+For live local chat, set `GEMINI_API_KEY` and explicitly configure an available `GEMINI_MODEL` in `packages/lambda/.env`. The historical model default is `gemini-1.5-pro`. Neptune settings (`NEPTUNE_ENDPOINT`, `NEPTUNE_PORT`) apply only to the separate experimental cloud loading path, not local chat or offline tests.
 
 If `GEMINI_API_KEY` is missing after a graph is loaded, the chat endpoint returns `503` with `Server configuration error`. Set `GEMINI_MODEL` explicitly to a model available to your account; the historical default has not been live-validated.
 

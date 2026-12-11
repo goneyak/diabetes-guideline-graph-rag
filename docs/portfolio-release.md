@@ -1,6 +1,6 @@
 # Portfolio release and evaluation plan
 
-Status: public code edition already exists; release-rights review remains incomplete. Public main snapshot: `58c49b86c7285f9a37cdf0ab789470e8e27c9b74` (2026-12-09). This is a plan, not certification.
+Status: public code edition already exists; release-rights review remains incomplete. Public main snapshot: `58c49b86c7285f9a37cdf0ab789470e8e27c9b74` (2026-12-09). This is a historical audit and future-research plan, not a certification. The current portfolio retains the original study and engineering maintenance; comparative retrieval research, expanded ontology work, and cloud deployment are outside its current development scope. Outstanding rights and safety checks remain applicable.
 
 ## P01 — Attribution and claims
 

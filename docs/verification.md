@@ -15,6 +15,10 @@ Public-edition audit snapshot: 2026-12-09, main commit `58c49b86c7285f9a37cdf0ab
 
 All listed runs succeeded. The five initial public-edition checks ran on the initial public commit; only the offline regression check is established here for the later documentation commit. These are software checks using offline fixtures where applicable, not clinical accuracy, live cloud acceptance, or real-corpus evaluation. See [setup](setup.md).
 
+## December 11 retrieval integrity update
+
+[PR #5](https://github.com/goneyak/diabetes-guideline-graph-rag/pull/5), head `4d0ef276`, merged as `db8a883`, adds validation of schema-v2 mention evidence identity and a regression case. Offline regression ([48766188375](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188375)), CDK packaging/synth ([48766188343](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188343)), local cross-runtime integration ([48766188356](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188356)) and runtime installation ([48766188417](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188417)) all passed on the PR head. These are software checks, not a rerun of the original clinical benchmark.
+
 ## Research evidence
 
 - [Five-engine parser benchmark](a03-parser-benchmark-results.md): 120 completed extractions on 24 risk-enriched pages; identified symbol, layout and rotated-table problems. Completion and timing do not measure clinical accuracy.
@@ -24,7 +28,7 @@ All listed runs succeeded. The five initial public-edition checks ran on the ini
 - [Mention evaluation](clinical-mention-baseline.md): frozen 12-type rule baseline and exact typed-span scoring, no recorded real-corpus gold performance.
 - [Assertion ontology](clinical-assertion-ontology.md): additive 13-type assertion candidate schema and seven Silver design cases, not a gold extraction benchmark.
 
-No clinical precision/recall/F1, retrieval hit rate, answer factuality, clinical utility, or production latency result is claimed without a corresponding validated dataset and run.
+The [original team benchmark](../README.md#original-team-research-2025) is reported separately in the README. No new clinical precision/recall/F1, retrieval hit rate, answer factuality, clinical utility, or production latency is claimed for the revised implementation.
 
 The research evidence above is historical: the source corpus and original review materials are not distributed in this edition. Counts are retained as research records, not independently reproduced public benchmarks.
 

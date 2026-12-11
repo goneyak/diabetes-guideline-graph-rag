@@ -6,7 +6,7 @@ GP AI is a research prototype that connects diabetes guideline passages to typed
 
 The project explores how graph-based retrieval and source provenance can make guideline question answering more transparent.
 
-[Architecture](docs/architecture.md) · [Quickstart](#quickstart) · [Evaluation](#evaluation-and-results) · [Verification](docs/verification.md)
+[Architecture](docs/architecture.md) · [Quickstart](#quickstart) · [Evaluation](#evaluation-and-results) · [Documentation](docs/README.md)
 
 `Python` · `Gemini` · `React` · `Cytoscape.js` · `AWS CDK (experimental)`
 
@@ -115,7 +115,7 @@ The original team report also records a historical graph with 5,488 nodes and 39
 
 The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. Historical real-corpus research counts are not independently reproduced by this public edition.
 
-**Next research milestone:** compare the existing graph baseline with BM25, dense and hybrid retrieval using the same authorized corpus, frozen queries and independently reviewed relevance labels. Planned measures include Recall@K, MRR, nDCG, latency and abstention.
+**Future research (outside this portfolio scope):** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
 
 No comparative retrieval scores, independently verified clinical accuracy, live-model performance of the revised implementation or production latency have been established. See [verification records and CI links](docs/verification.md) and the [evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol).
 
