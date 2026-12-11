@@ -100,7 +100,7 @@ The original Team #178 final report (Section 5) reports a question-answering ben
 | Gemini (no retrieval) | 65% |
 | GPT-4 | 62.5% |
 
-The reported result suggests that graph augmentation preserved aggregate accuracy relative to Gemini while providing inspectable retrieval context. It does not establish superiority over conventional RAG, clinical validity, or a passing result on the full professional examination. The original report and underlying project materials are retained privately; item-level predictions and scoring records have not been located for independent verification. These results have not been reproduced with the revised implementation.
+The reported result suggests that graph augmentation preserved aggregate accuracy relative to Gemini while providing inspectable retrieval context. It does not establish superiority over conventional RAG, clinical validity, or a passing result on the full professional examination. These figures are historical results from the original team report, rather than a benchmark of the revised implementation.
 
 The original team report also records a historical graph with 5,488 nodes and 39,929 edges. These are reported historical inventory counts, not a measurement of the revised schema-v2 graph.
 
