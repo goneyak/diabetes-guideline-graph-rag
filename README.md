@@ -125,7 +125,7 @@ Originally developed as a five-member Georgia Tech academic project (Team #178).
 
 ### My contribution
 
-My focus in the original team project, as recorded in my project notes and CV, was healthcare-domain data and knowledge engineering:
+My focus in the original team project was healthcare-domain data and knowledge engineering:
 
 - Processed ADA diabetes guidelines and DailyMed drug-label information for structured biomedical extraction.
 - Designed biomedical entity categories, clinical intent taxonomies and schema-guided LLM extraction prompts.
