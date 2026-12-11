@@ -123,7 +123,19 @@ No comparative retrieval scores, independently verified clinical accuracy, live-
 
 Originally developed as a five-member Georgia Tech academic project (Team #178). The original team deliverables and history are retained privately; this repository is a separate public code edition.
 
-Subsequent engineering work spans document parsing and review protocols, typed graph identity and provenance, clinical assertion modeling, retrieval safeguards, API contracts, infrastructure packaging and regression testing. These are repository-level outcomes, not claims of sole authorship. Individual original responsibilities and subsequent contributions require attribution against the original records and contribution history.
+### My contribution
+
+My focus in the original team project, as recorded in my project notes and CV, was healthcare-domain data and knowledge engineering:
+
+- Processed ADA diabetes guidelines and DailyMed drug-label information for structured biomedical extraction.
+- Designed biomedical entity categories, clinical intent taxonomies and schema-guided LLM extraction prompts.
+- Contributed to the team's graph-based question-answering approach, including entity-based retrieval and source-linked evidence.
+
+These are self-reported areas of contribution, not exclusive ownership of the shared implementation. The original report describes comparable overall effort across the five team members; the original Git history does not independently establish every individual's responsibilities.
+
+### Subsequent engineering maintenance (2026)
+
+The later repository audit and maintenance include document parsing and review protocols, typed graph identity and provenance, retrieval safeguards, API contracts, infrastructure packaging and regression testing. Clinical assertion modeling remains an exploratory extension. These are repository-level outcomes under subsequent maintenance, not claims of sole authorship or of newly validated clinical performance.
 
 ## Quickstart
 
