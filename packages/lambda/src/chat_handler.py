@@ -326,6 +326,12 @@ def build_guideline_context(data, graph_nodes, max_chunks=8, max_chars=12000):
             if "evidence" in edge:
                 if not isinstance(records, list) or not records or not any(
                         isinstance(r, dict) and r.get("review_flags") == []
+                        and (view.get("schema_version") != 2 or (
+                            r.get("kind") == "guideline_chunk"
+                            and r.get("chunk_id") == s
+                            and r.get("source") == nodes[s].get("source")
+                            and r.get("provenance") == nodes[s].get("provenance")
+                        ))
                         for r in records):
                     continue
             elif view.get("schema_version") == 2:
