@@ -10,13 +10,23 @@ Originally developed at Georgia Tech in 2025 (Team #178), GP AI combines clinica
 
 `Python` · `Gemini` · `React` · `Cytoscape.js` · `AWS CDK (experimental)`
 
+## Research highlights
+
+| 2025 team research | Reported result |
+| --- | ---: |
+| Clinical knowledge graph | 5,488 nodes · 39,929 edges |
+| Text-only MRCP SCE benchmark | 80 questions |
+| GP AI / Gemini without retrieval / GPT-4 | 65% / 65% / 62.5% accuracy |
+
+GP AI matched the reported Gemini baseline while adding inspectable evidence context. Subsequent engineering extends document extraction, typed graph identities, provenance and local integration testing. See [evaluation and results](#evaluation-and-results).
+
 ## Problem and research objective
 
 Clinical guidelines contain recommendations whose interpretation depends on the disease, intervention, patient population and surrounding conditions. Finding the relevant passages is only part of the problem: a system must also preserve the context and identify where its evidence came from.
 
 This project investigates whether a graph of typed clinical mentions can improve evidence retrieval over conventional text search while preserving source context and avoiding unsupported clinical relationships.
 
-The implemented system is a conservative graph-retrieval baseline. Comparative retrieval effectiveness remains an open research question.
+The implemented baseline uses typed entity matching and source-linked graph traversal.
 
 ## System architecture
 
@@ -42,7 +52,7 @@ flowchart TD
     end
 ```
 
-The local runtime uses an in-memory graph rather than vector search or a remote graph database. The experimental AWS CDK infrastructure and legacy Neptune loader are separate from the implemented chat path; Neptune is not connected to the deployed chat Lambda. New V8 extraction and assertion-ontology research outputs are not automatically promoted into the runtime graph.
+The local runtime uses an in-memory graph with typed lexical matching. Experimental AWS CDK infrastructure, the legacy Neptune loader and candidate extraction research are separate development paths.
 
 ## Key engineering decisions
 
@@ -72,7 +82,7 @@ An experimental [clinical assertion ontology](docs/clinical-assertion-ontology.m
 
 ### Traceability before inference
 
-The runtime ranks eligible excerpts by matched entities and stable chunk identifiers, preserving full excerpt boundaries within a bounded context. It returns an evidence subgraph that can be inspected alongside the answer. This is a deterministic retrieval heuristic, not a validated clinical relevance ranking.
+The runtime ranks eligible excerpts by matched entities and stable chunk identifiers, preserving full excerpt boundaries within a bounded context. It returns an evidence subgraph that can be inspected alongside the answer. The ranking is deterministic and preserves source traceability.
 
 ## Example workflow
 
@@ -86,7 +96,7 @@ The runtime ranks eligible excerpts by matched entities and stable chunk identif
 | Evidence | Synthetic passage: “Example therapy is not recommended.” |
 | Response | Generate an answer constrained by the retrieved context and return the evidence subgraph |
 
-When no eligible evidence is found, the runtime abstains. Model-service failures are reported separately. Citation instructions and abstention do not guarantee clinical correctness.
+When no eligible evidence is found, the runtime abstains and distinguishes upstream model-service failures.
 
 ## Evaluation and results
 
@@ -100,7 +110,7 @@ The 2025 team report (Section 5) describes a benchmark of 80 text-only MRCP UK S
 | Gemini (no retrieval) | 65% |
 | GPT-4 | 62.5% |
 
-GP AI matched Gemini's reported aggregate accuracy while adding inspectable retrieval context. The benchmark concerns the original research prototype, not clinical validation or the revised implementation.
+GP AI matched Gemini's reported aggregate accuracy while adding inspectable retrieval context. The benchmark reports the original 2025 research prototype.
 
 The original research graph contained a reported **5,488 nodes and 39,929 edges**.
 
@@ -115,13 +125,13 @@ The original research graph contained a reported **5,488 nodes and 39,929 edges*
 
 The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. The original research corpus is maintained separately from the public code edition.
 
-**Future research (outside this portfolio scope):** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
+**Future research:** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
 
 See [verification records and CI links](docs/verification.md) for the software test scope.
 
 ## Project origin and engineering history
 
-Originally developed as a five-member Georgia Tech academic project (Team #178). The original team deliverables and history are retained privately; this repository is a separate public code edition.
+The five-member Georgia Tech team (Team #178) developed the original prototype. This repository presents the public code edition and subsequent engineering work.
 
 ### My contribution
 
@@ -135,7 +145,7 @@ This was collaborative work; the original report credits comparable overall effo
 
 ### Subsequent engineering maintenance (2026)
 
-The later repository audit and maintenance include document parsing and review protocols, typed graph identity and provenance, retrieval safeguards, API contracts, infrastructure packaging and regression testing. Clinical assertion modeling remains an exploratory extension. These are repository-level engineering outcomes.
+Subsequent engineering includes document parsing and review protocols, typed graph identity and provenance, retrieval safeguards, API contracts, infrastructure packaging and regression testing. Clinical assertion modeling remains an exploratory extension. These are repository-level engineering outcomes.
 
 ## Quickstart
 
@@ -152,7 +162,7 @@ npm ci --workspace packages/frontend --include-workspace-root=false
 python packages/lambda/tests/local_e2e_smoke.py
 ```
 
-On Windows, use the appropriate virtual environment activation command. The integration script generates its own synthetic PDF and graph; no Gemini API key, AWS account or original guideline corpus is needed. It is an automated integration check, not an interactive browser demo.
+On Windows, use the appropriate virtual environment activation command. The integration script generates its own synthetic PDF and graph; no Gemini API key, AWS account or original guideline corpus is needed. 
 
 ### 2. Run interactive local chat with your own graph
 
