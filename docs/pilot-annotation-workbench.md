@@ -1,6 +1,8 @@
 # Offline research annotation workbench
 
-Open ada-review.html from the Actions artifact in a local browser. This is
+**Research record (2026).** Offline review interface for the frozen pilot packet; the bundled source-page artifact is not distributed with this public edition.
+
+With authorized access to the historical Actions artifact, open `ada-review.html` in a local browser. This is
 a standalone HTML file with actual original PDF page images (40 pages), exact
 50 frozen source chunks, their preceding/following native context and quality
 flags. It requires no server, external calls or model inference. No prediction
@@ -17,7 +19,7 @@ draft to continue. Export CSV and Gold JSON once complete. Original evidence
 fields are fixed; the existing Python review gate independently verifies every
 row and span. The UI is an aid, not the authority for release.
 
-CI generates the actual workbench from the immutable V8 packet and original
+The original corpus-dependent CI generated the workbench from the immutable V8 packet and original
 PDF bytes; tests JSON escaping, image completeness, line endings and JS syntax.
 No browser interaction test or clinical assessment is implied by CI.
 All decisions initially pending, all gold labels empty. The workbench does

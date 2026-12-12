@@ -1,4 +1,6 @@
-# V6 recommendation regression: Chapter 14 PDF p4
+# Recommendation regression repair (V7)
+
+**Research record (2026).** Targeted repair following the V6 corpus test failure. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
 
 PR #14 was merged with a failing corpus test (run 47991597613).
 The actual artifact 16137213397 had only three detected recommendation
@@ -19,5 +21,4 @@ generalization. The existing targeted gold assertion is not relaxed:
 all eight IDs and seven visible grades must match, with 14.8 incomplete.
 
 This is a targeted regression repair, not full-corpus recommendation
-recall certification. Do not merge until both unit and real-corpus checks
-pass. No existing graph is replaced and no LLM is invoked.
+recall certification. The later V7 main run (47992304953) passed the targeted eight-ID/seven-grade check. No existing graph was replaced and no LLM was invoked.

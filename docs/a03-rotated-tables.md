@@ -1,4 +1,6 @@
-# A03-16: source-pinned rotated table reconstruction
+# Source-pinned rotated table reconstruction (V5)
+
+**Research record (2026).** Targeted reconstruction of two rotated tables, not a generic table extraction algorithm. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
 
 PR #12 confirmed 14/14 source-pinned glyph substitutions in Chapter 14 pages
 2–3. Real corpus review summary flagged seven rotated-content pages and 85
@@ -22,7 +24,7 @@ that the sleep-apnea and PCOS reference cells are distinct. The 7 x 6 and
 all cell transcriptions or clinical relationships are correct. No generic
 rotated-table algorithm or annotation integration is claimed.
 
-The pipeline version becomes a03-v5. Use a fresh output directory. The
+This change advanced the parser to a03-v5. Regeneration uses a fresh output directory. The
 candidate is included in layout and manifest metadata, covered by the
 existing review packet hashes. It is not injected into annotation text or
 the deployed graph. The rotated-content hard blocker remains in force even

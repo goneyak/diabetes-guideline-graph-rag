@@ -2,7 +2,7 @@
 
 **Historical engineering audit log.** Entries preserve the findings and acceptance criteria at the time of their respective audits. For the current implementation and tested scope, see [architecture](architecture.md) and [verification](verification.md). Future research items are not commitments of the current portfolio.
 
-Updated: 2026-12-08. Baseline: [2ccc00a](https://github.com/goneyak/graph-rag-llm-diabetes/tree/2ccc00a6b2f3a0939484adaf0a2ed7b285b3b152). Preserve archive/pre-audit-2026. PR #1 merged as 72eb8bb; merging does not imply validation. This is a reconstruction of known A01–A03 findings, not a claim that the original session's full audit transcript was recovered.
+Original audit: 2026-12-08. Public-edition update: 2026-12-12. Baseline: [2ccc00a](https://github.com/goneyak/graph-rag-llm-diabetes/tree/2ccc00a6b2f3a0939484adaf0a2ed7b285b3b152). Preserve archive/pre-audit-2026. PR #1 merged as 72eb8bb; merging does not imply validation. This register records the known A01–A03 findings and later engineering follow-up. Original-repository links require access to the private archive.
 
 ## Status and severity
 
@@ -13,7 +13,7 @@ Updated: 2026-12-08. Baseline: [2ccc00a](https://github.com/goneyak/graph-rag-ll
 - CLOSED: acceptance criteria met with linked test and data evidence; justified N/A allowed only for historical experiments.
 - P0: clinical safety, material data loss or reproducibility blocker; P1: material quality/architecture; P2: documentation/experimental hygiene. Priorities are provisional engineering judgments, not clinical risk certifications.
 
-Each future PR should reference defect IDs, update status, record test evidence, and explicitly state unresolved acceptance criteria. Never replace the archived baseline or promote regenerated clinical data without review.
+For any future maintenance, reference defect IDs, record tests, and distinguish resolved issues from deferred research. Never replace the archived baseline or promote regenerated clinical data without review.
 
 ## Register
 
@@ -47,9 +47,9 @@ Each future PR should reference defect IDs, update status, record test evidence,
 | A03-13 | P0 | PR #1 CI run 47956299269 failed before tests: Python 3.9 unavailable on Ubuntu 26.04 | CLOSED (PR #2; CI runs 47956806250, 47956800494) | Supported pinned runner/Python and successful unit tests; legacy 3.9 compatibility not established by 3.12 CI |
 | A03-14 | P0 | New ingestion output not integrated; legacy builder drops new provenance fields | PARTIAL (PR #5 candidate) | Verify manifest and annotation completeness, graph schema round-trip, isolated output and retrieval tests |
 | X-01 | P1 | Prior reports describe 957 vs 911 chunks and differing graph sizes; report counts not independently reproduced | OPEN | Rebuild from pinned inputs, explain differences and reconcile reports |
-| X-02 | P0 | Prior report's 80-question benchmark and 65% accuracy not independently reproduced | OPEN | Version benchmark, model/prompt and comparisons; reproduce item-level results and safety evaluation |
+| X-02 | P0 | Original 80-question benchmark: reported 65% accuracy | HISTORICAL / DEFERRED | Preserve the original result; any new evaluation requires a separately defined benchmark and protocol |
 
-## Execution order
+## Original remediation sequence
 
 1. Restore CI; record actual test results.
 2. Audit graph builder at baseline; fix A02-01/02 independently with regressions.
@@ -90,7 +90,7 @@ PR #14 actual corpus CI failed (47991597613): target Chapter 14 p4 accepted only
 
 PR #15 main CI (47992304953) passed the unchanged 8-ID/7-grade target and all prior regression checks. V7: 957 chunks, 449 recommendation candidates, 190 rejected numeric candidates. PR #16 classifies table-contained References headings without immediate entry 1 separately, requires a single late-document heading with immediate entry 1 and sequential entries 1–2, and stores heading evidence plus recomputed cutoff checks. Chapter 4 p20 offset 4613 is the targeted correction. All 16 previous cutoff offsets must remain unchanged. Candidate exclusion is not clinical adjudication; full page review remains mandatory.
 
-PR #17 reading-order changes were reverted as a complete change set after the failed unit/corpus checks and accidental merge. The stable V8 parser is retained as the native provenance baseline for the local Docling experimental prose corpus. PR #18 pilot succeeded; PR #19 must pass all remaining tests and corpus conversion before merge. Original git history and archive are preserved.
+PR #17 reading-order changes were reverted as a complete change set after the failed unit/corpus checks and accidental merge. The stable V8 parser is retained as the native provenance baseline for the local Docling experimental prose corpus. PR #18 pilot succeeded; the later Docling intersection was not adopted. See the [final V8 decision](v8-primary-extraction-pilot.md). Original git history and archive are preserved.
 
 ## Existing runtime API audit
 
@@ -148,3 +148,7 @@ PR #29 CI observed package/import success but npm ci failed on renamed workspace
 | A11-01–05 | [#34](https://github.com/goneyak/graph-rag-llm-diabetes/pull/34) | TESTED | Real Gemini, AWS, browser and clinical validation remain open |
 
 PR #34 passed five applicable workflows. The local cross-runtime check uses a synthetic PDF and mocked model, with real graph serialization and loopback HTTP/JS. See [verification](verification.md) for run links. A01-01 and A01-02 remain unresolved as cloud architecture/adapter acceptance criteria; clinical research approval is not implied by merging the engineering changes. A12 aligns public-facing documentation with this state.
+
+## Public-edition maintenance (December 2026)
+
+Public [PR #5](https://github.com/goneyak/diabetes-guideline-graph-rag/pull/5) added schema-v2 mention identity validation and passed four PR workflows. The original benchmark and graph inventory are retained in the [project overview](../README.md#original-team-research-2025); further retrieval comparison and ontology integration are deferred. See [verification](verification.md) for public CI evidence.

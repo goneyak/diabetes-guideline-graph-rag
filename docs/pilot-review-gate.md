@@ -1,11 +1,13 @@
 # Research extraction pilot review gate
 
+**Research record (2026).** Defines the frozen sample and explicit review process. This is separate from the supported local chat runtime.
+
 PR #21 merged; actual pilot run 48004778563 passed with 50 candidates,
 25 recommendation-containing and 25 prose, 16 chapters and 40 pages.
 Packet digest c534b0beacd6a5322dd04576b6a9b7ecf09602fcbe21ab1352769db1e7d6a5ba.
 No accepted clinical review yet. Chapter 11 is not represented.
 
-Download the actual review artifact from the pilot run. In pilot-review.csv,
+For separately authorized review, obtain the historical pilot artifact if still retained. In pilot-review.csv,
 compare each chunk against its original PDF page, not just native extracted text.
 Read preceding/following context and adjacent pages if necessary.
 For text_integrity, semantic_completeness and clinical_fidelity use
@@ -31,7 +33,4 @@ CI verifies the actual pending packet is blocked; test approvals are synthetic
 fixtures only. No clinical review is fabricated. No model calls and no
 graph changes. The existing full-corpus annotation gate remains unchanged.
 
-Next: define span-based entity and relation gold labels, then evaluate a local
-open-source baseline on the reviewed subset. Keep exact mention offsets and
-explicit assertion/negation/context; no co-occurrence edges as clinical facts.
-No paid inference. Candidate accuracy must be measured before graph release.
+The later [mention baseline](clinical-mention-baseline.md) and [assertion schema](clinical-assertion-ontology.md) preserve span-based evaluation design and explicit assertion context. Further evaluation is deferred; co-occurrence does not establish clinical facts.

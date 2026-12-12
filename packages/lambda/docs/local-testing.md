@@ -1,6 +1,6 @@
-# Lambda Local Testing
+# Lambda local testing
 
-This document describes local development for the Lambda package after runtime and support assets were separated.
+This guide describes the local API, offline tests and separate experimental Neptune tools. See the [documentation index](../../../docs/README.md) for other project guides.
 
 ## Folder Layout
 
@@ -46,10 +46,9 @@ For live local chat, set `GEMINI_API_KEY` and explicitly configure an available 
 
 If `GEMINI_API_KEY` is missing after a graph is loaded, the chat endpoint returns `503` with `Server configuration error`. Set `GEMINI_MODEL` explicitly to a model available to your account; the historical default has not been live-validated.
 
-## Notes
+## Use boundary
 
-- This repository is a research and educational prototype.
-- Responses should be interpreted as evidence-guided support output, not direct clinical deployment guidance.
+The local API is a research prototype, not a clinically validated decision system.
 
 ## Legacy Neptune ingestion limitations
 
@@ -65,7 +64,7 @@ The current Chat Lambda does not load an in-memory graph from S3 or Neptune, and
 - 502: extraction/generation request or model response failed.
 - 200: valid retrieval (including the existing evidence-insufficient response when no excerpt matches), or a generated answer with the existing graph visualization contract.
 
-No model, retrieval ranking, ontology, corpus, or clinical claims have been changed. Live Gemini and Neptune behavior is not verified by mocked regression tests.
+The API contract tests use mocked models. Live Gemini and Neptune behavior is outside their verified scope.
 
 ## Offline legacy Gremlin exporter (A09)
 
