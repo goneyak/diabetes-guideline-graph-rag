@@ -10,13 +10,22 @@ Originally developed at Georgia Tech in 2025 (Team #178), GP AI combines clinica
 
 `Python` · `Gemini` · `React` · `Cytoscape.js` · `AWS CDK (experimental)`
 
+## Research highlights
+
+| Original graph | Evaluation benchmark | Graph-RAG accuracy |
+| ---: | ---: | ---: |
+| **5,488 nodes / 39,929 edges** | **80** text-only questions | **65%** |
+| Typed clinical mentions and linked sources | MRCP UK SCE sample questions | Matched Gemini's reported aggregate score |
+
+The 2025 team prototype paired generated answers with inspectable evidence graphs. Subsequent engineering work focuses on reproducible document extraction, graph identity, provenance and retrieval contracts.
+
 ## Problem and research objective
 
 Clinical guidelines contain recommendations whose interpretation depends on the disease, intervention, patient population and surrounding conditions. Finding the relevant passages is only part of the problem: a system must also preserve the context and identify where its evidence came from.
 
 This project investigates whether a graph of typed clinical mentions can improve evidence retrieval over conventional text search while preserving source context and avoiding unsupported clinical relationships.
 
-The implemented system is a conservative graph-retrieval baseline. Comparative retrieval effectiveness remains an open research question.
+The implemented baseline combines typed lexical matching with graph traversal to retrieve source-linked evidence.
 
 ## System architecture
 
@@ -72,7 +81,7 @@ An experimental [clinical assertion ontology](docs/clinical-assertion-ontology.m
 
 ### Traceability before inference
 
-The runtime ranks eligible excerpts by matched entities and stable chunk identifiers, preserving full excerpt boundaries within a bounded context. It returns an evidence subgraph that can be inspected alongside the answer. This is a deterministic retrieval heuristic, not a validated clinical relevance ranking.
+The runtime ranks eligible excerpts by matched entities and stable chunk identifiers, preserving full excerpt boundaries within a bounded context. It returns an evidence subgraph that can be inspected alongside the answer. The deterministic ranking makes the retrieval path inspectable.
 
 ## Example workflow
 
@@ -86,7 +95,7 @@ The runtime ranks eligible excerpts by matched entities and stable chunk identif
 | Evidence | Synthetic passage: “Example therapy is not recommended.” |
 | Response | Generate an answer constrained by the retrieved context and return the evidence subgraph |
 
-When no eligible evidence is found, the runtime abstains. Model-service failures are reported separately. Citation instructions and abstention do not guarantee clinical correctness.
+When no eligible evidence is found, the runtime abstains; upstream model failures are reported separately.
 
 ## Evaluation and results
 
@@ -100,7 +109,7 @@ The 2025 team report (Section 5) describes a benchmark of 80 text-only MRCP UK S
 | Gemini (no retrieval) | 65% |
 | GPT-4 | 62.5% |
 
-GP AI matched Gemini's reported aggregate accuracy while adding inspectable retrieval context. The benchmark concerns the original research prototype, not clinical validation or the revised implementation.
+GP AI matched Gemini's reported aggregate accuracy while adding inspectable retrieval context. The benchmark describes the 2025 research prototype.
 
 The original research graph contained a reported **5,488 nodes and 39,929 edges**.
 
@@ -115,11 +124,11 @@ The original research graph contained a reported **5,488 nodes and 39,929 edges*
 
 The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. The original research corpus is maintained separately from the public code edition.
 
-**Future research (outside this portfolio scope):** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
+**Future research:** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
 
 See [verification records and CI links](docs/verification.md) for the software test scope.
 
-## Project origin and engineering history
+## Project origin and contributions
 
 Originally developed as a five-member Georgia Tech academic project (Team #178). The original team deliverables and history are retained privately; this repository is a separate public code edition.
 
@@ -188,12 +197,11 @@ For regression tests, frontend builds and experimental CDK packaging, see [setup
 | [packages/lambda/examples](packages/lambda/examples) | Small sample graph files |
 | [docs](docs) | Architecture, research experiments, evaluation and release records |
 
-## Limitations, data and licensing
+## Research scope, data and licensing
 
-- Research prototype; not clinically validated or intended for patient-specific decisions. Generated answers may contain unsupported claims.
-- Software verification is offline; live-model, browser and clinical evaluation are outside the verified scope.
-- Cloud chat lacks a deployed graph provider and configured Gemini credentials. Schema-v2 Neptune import/export is blocked; browser upload is not implemented (HTTP 501).
-- The 2025 guideline PDFs, derived chunks, annotations and graphs, structured drug-label records and original team deliverables are excluded. Obtain source materials under the applicable publisher terms.
-- An [Apache-2.0 license file](LICENSE) is present, but rights over original team contributions, remaining fixtures and third-party material have not been fully confirmed. The code license does not grant rights to source materials. Verify permissions before redistribution or commercial use.
+- Clinical guideline research prototype, not a patient-specific decision tool. The historical benchmark evaluates question answering; comparative retrieval effectiveness and clinical validity remain open.
+- The current offline integration verifies extraction, retrieval, API and frontend contracts with mocked Gemini. The local chat path uses an authorized graph and provider credentials; cloud integration, Neptune schema-v2 import/export and browser upload are not complete.
+- Original 2025 source PDFs, derived data, drug-label records and team deliverables are retained outside this public edition. Use publisher-authorized materials for new graphs.
+- An [Apache-2.0 license file](LICENSE) is present; rights over team contributions, remaining fixtures and third-party material require confirmation before redistribution or commercial use.
 
-See the [release plan](docs/portfolio-release.md) for outstanding rights and validation gates.
+See the [release plan](docs/portfolio-release.md) and [verification records](docs/verification.md) for technical and rights boundaries.
