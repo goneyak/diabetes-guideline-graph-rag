@@ -125,7 +125,7 @@ The original research graph contained a reported **5,488 nodes and 39,929 edges*
 
 The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. The original research corpus is maintained separately from the public code edition.
 
-**Future research:** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
+**Future research:** the [comparative evaluation protocol](docs/future-research.md#comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
 
 See [verification records and CI links](docs/verification.md) for the software test scope.
 
@@ -204,6 +204,4 @@ For regression tests, frontend builds and experimental CDK packaging, see [setup
 - Software verification is offline; live-model, browser and clinical evaluation are outside the verified scope.
 - Cloud chat lacks a deployed graph provider and configured Gemini credentials. Schema-v2 Neptune import/export is blocked; browser upload is not implemented (HTTP 501).
 - The 2025 guideline PDFs, derived chunks, annotations and graphs, structured drug-label records and original team deliverables are excluded. Obtain source materials under the applicable publisher terms.
-- An [Apache-2.0 license file](LICENSE) is present, but rights over original team contributions, remaining fixtures and third-party material have not been fully confirmed. The code license does not grant rights to source materials. Verify permissions before redistribution or commercial use.
-
-See the [release plan](docs/portfolio-release.md) for outstanding rights and validation gates.
+- Code is released under [Apache-2.0](LICENSE). The license covers the code only, not the clinical source materials.

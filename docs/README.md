@@ -33,7 +33,7 @@ These records describe sequential parser experiments and exploratory knowledge m
 ## Engineering history and release boundaries
 
 - [Defect register](defect-register.md) — historical audit log
-- [Portfolio release and evaluation plan](portfolio-release.md) — rights review and deferred research proposals
+- [Future research](future-research.md) — retrieval benchmarking and evaluation proposals
 - [Archived workflow definitions](research-workflows/README.md) — inactive corpus-dependent experiments
 
 The original 2025 study results and individual contribution are summarized in the [project README](../README.md#original-team-research-2025). Clinical source files and the original team deliverables are retained outside the public code edition.

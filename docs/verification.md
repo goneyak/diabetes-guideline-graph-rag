@@ -44,7 +44,7 @@ The research evidence above is historical: the source corpus and original review
 
 ## Repository hygiene and release boundaries
 
-The public main tree at the snapshot contains 157 tracked files. The historical guideline PDFs, chunk and annotation data, drug-label corpus, historical generated graph and Gremlin artifacts, original team report and poster are not present in that tree. The sample graph CSV under `packages/lambda/examples/` still requires provenance confirmation. This inventory does not establish absence of restricted excerpts in other files, full-history cleanliness, or publication rights. The private historical archive is not public verification evidence. See [release plan](portfolio-release.md).
+The public tree excludes the guideline PDFs, chunk and annotation data, drug-label corpus, generated graphs and the original team report and poster.
 
 ## Portfolio interpretation
 

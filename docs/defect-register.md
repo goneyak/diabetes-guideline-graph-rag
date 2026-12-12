@@ -2,7 +2,7 @@
 
 **Historical engineering audit log.** Entries preserve the findings and acceptance criteria at the time of their respective audits. For the current implementation and tested scope, see [architecture](architecture.md) and [verification](verification.md). Future research items are not commitments of the current portfolio.
 
-Original audit: 2026-12-08. Public-edition update: 2026-12-12. Baseline: [2ccc00a](https://github.com/goneyak/graph-rag-llm-diabetes/tree/2ccc00a6b2f3a0939484adaf0a2ed7b285b3b152). Preserve archive/pre-audit-2026. PR #1 merged as 72eb8bb; merging does not imply validation. This register records the known A01–A03 findings and later engineering follow-up. Original-repository links require access to the private archive.
+Original audit: 2026-12-08. Updated: 2026-12-12. This register records the known A01–A03 findings and later engineering follow-up.
 
 ## Status and severity
 
