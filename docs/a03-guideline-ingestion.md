@@ -1,6 +1,6 @@
 # A03 — Guideline ingestion remediation
 
-The historical notebook is retained for audit evidence. Do not treat its saved
+**Historical remediation note (initial ingestion baseline).** For the current V8 research decision, see [V8 primary extraction](v8-primary-extraction-pilot.md). The historical notebook is retained privately for audit evidence. Do not treat its saved
 outputs as a reproducible build. The replacement ingestion entry point is
 `packages/lambda/src/guideline_ingestion.py`.
 
@@ -16,11 +16,10 @@ page extraction coverage, reference-heading exclusions, oversized blocks,
 source hashes, page offsets and chunk IDs. Empty extraction blocks annotation.
 This original remediation note describes the initial baseline; the later V8 layout-aware parser is the primary research candidate. Cross-page recommendations, layout quality and reference detection still require clinical review. See [V8 decision](v8-primary-extraction-pilot.md).
 
-After approval, use AWS's normal credential chain and an accessible Anthropic
-Bedrock model ID:
+The example below requires authorized source PDFs, completed layout review, the matching manifest digest, and a reviewed dataset packet. Annotation calls Bedrock and may incur charges; it is not part of the current portfolio scope. Use AWS's normal credential chain and an accessible Anthropic Bedrock model ID only for separately approved research:
 
 ```bash
-python packages/lambda/src/guideline_ingestion.py annotate --output-dir /tmp/gpai-a03-v1 --model-id YOUR_MODEL_ID
+python packages/lambda/src/guideline_ingestion.py annotate --output-dir /tmp/gpai-a03-v1 --model-id YOUR_MODEL_ID --reviewed-manifest-sha256 REVIEWED_MANIFEST_SHA256
 ```
 
 Annotation uses a document-evidence classification prompt (not a user-query

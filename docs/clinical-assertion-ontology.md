@@ -1,7 +1,6 @@
 # Clinical assertion ontology v2 — seven agreed design decisions
 
-User agreed to the seven modeling principles on Dec 8, 2026.
-Agreement is not approval of source rows, extracted labels, or clinical use.
+**Exploratory research extension (December 2026).** The seven modeling principles define a candidate schema, not a clinical knowledge graph or approved extraction dataset.
 V1 entity baseline and gold format remain frozen for reproducibility.
 V2 is an additive assertion-candidate schema with 13 mention types.
 
@@ -34,6 +33,4 @@ annotation set. They are Silver candidates, NOT a gold benchmark.
 Schema validation guards exact spans, references, missing grades where
 provided, review status and ordering cycles; it is not a clinical reviewer.
 No clinical graph writes, no paid API, no changes to V8 or the prior
-approval gate. The next useful step is to compare a local pretrained
-NER on the Silver candidates in a separate sandbox, while retaining
-independently reviewed gold for actual accuracy evaluation.
+approval gate. The portfolio retains this design and its validation cases as an exploratory extension; automatic extraction and runtime integration are outside its current scope.
