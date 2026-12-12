@@ -4,7 +4,7 @@
 
 GP AI is a research prototype that connects diabetes guideline passages to typed clinical entities, retrieves relevant evidence for a natural-language question, and presents a generated answer alongside an inspectable evidence subgraph.
 
-The project explores how graph-based retrieval and source provenance can make guideline question answering more transparent.
+Originally developed at Georgia Tech in 2025 (Team #178), GP AI combines clinical knowledge modeling, graph-based retrieval and source-linked answer generation. This public code edition retains the original research results and subsequent engineering improvements.
 
 [Architecture](docs/architecture.md) · [Quickstart](#quickstart) · [Evaluation](#evaluation-and-results) · [Documentation](docs/README.md)
 
@@ -92,7 +92,7 @@ When no eligible evidence is found, the runtime abstains. Model-service failures
 
 ### Original team research (2025)
 
-The original Team #178 final report (Section 5) reports a question-answering benchmark using 80 text-only sample questions from the MRCP UK SCE in Endocrinology and Diabetes, excluding three image-based questions. Answers were scored against the official answer key.
+The 2025 team report (Section 5) describes a benchmark of 80 text-only MRCP UK SCE Endocrinology and Diabetes sample questions, excluding three image-based items. Answers were scored against the official key.
 
 | System | Reported accuracy |
 | --- | ---: |
@@ -100,24 +100,24 @@ The original Team #178 final report (Section 5) reports a question-answering ben
 | Gemini (no retrieval) | 65% |
 | GPT-4 | 62.5% |
 
-The reported result suggests that graph augmentation preserved aggregate accuracy relative to Gemini while providing inspectable retrieval context. It does not establish superiority over conventional RAG, clinical validity, or a passing result on the full professional examination. These figures are historical results from the original team report, rather than a benchmark of the revised implementation.
+GP AI matched Gemini's reported aggregate accuracy while adding inspectable retrieval context. The benchmark concerns the original research prototype, not clinical validation or the revised implementation.
 
-The original team report also records a historical graph with 5,488 nodes and 39,929 edges. These are reported historical inventory counts, not a measurement of the revised schema-v2 graph.
+The original research graph contained a reported **5,488 nodes and 39,929 edges**.
 
 ### Subsequent engineering verification
 
 | Evidence | Recorded result | Interpretation |
 | --- | --- | --- |
-| Engineering CI | 5 initial public-edition workflows passed | Installation, regression, frontend contract, CDK packaging and local integration checks |
+| Engineering CI | Five initial workflows and subsequent retrieval regression checks passed | Installation, regression, frontend contract, CDK packaging and local integration checks |
 | Parser benchmark | 5 engines × 24 targeted pages = 120 completed extractions | Execution coverage and discovery of layout, symbol and rotated-table issues |
-| V8 extraction pilot | 936 candidate chunks; 420 eligible; 50 frozen review items | Historical research and review protocol; independent source review not established |
+| V8 extraction pilot | 936 candidate chunks; 420 eligible; 50 frozen review items | Targeted extraction sample and review protocol |
 | Clinical assertion ontology | 13 candidate types; 7 Silver design cases | Schema design and test cases, not a gold extraction benchmark |
 
-The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. Historical real-corpus research counts are not independently reproduced by this public edition.
+The offline integration test exercises real PDF extraction, graph serialization, local HTTP requests and the frontend API client with **mocked Gemini responses**. The original research corpus is maintained separately from the public code edition.
 
 **Future research (outside this portfolio scope):** the [comparative evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol) describes possible retrieval comparisons and metrics.
 
-No comparative retrieval scores, independently verified clinical accuracy, live-model performance of the revised implementation or production latency have been established. See [verification records and CI links](docs/verification.md) and the [evaluation protocol](docs/portfolio-release.md#p04--comparative-evaluation-protocol).
+See [verification records and CI links](docs/verification.md) for the software test scope.
 
 ## Project origin and engineering history
 
@@ -131,11 +131,11 @@ My focus in the original team project was healthcare-domain data and knowledge e
 - Designed biomedical entity categories, clinical intent taxonomies and schema-guided LLM extraction prompts.
 - Contributed to the team's graph-based question-answering approach, including entity-based retrieval and source-linked evidence.
 
-These are self-reported areas of contribution, not exclusive ownership of the shared implementation. The original report describes comparable overall effort across the five team members; the original Git history does not independently establish every individual's responsibilities.
+This was collaborative work; the original report credits comparable overall effort across the five team members.
 
 ### Subsequent engineering maintenance (2026)
 
-The later repository audit and maintenance include document parsing and review protocols, typed graph identity and provenance, retrieval safeguards, API contracts, infrastructure packaging and regression testing. Clinical assertion modeling remains an exploratory extension. These are repository-level outcomes under subsequent maintenance, not claims of sole authorship or of newly validated clinical performance.
+The later repository audit and maintenance include document parsing and review protocols, typed graph identity and provenance, retrieval safeguards, API contracts, infrastructure packaging and regression testing. Clinical assertion modeling remains an exploratory extension. These are repository-level engineering outcomes.
 
 ## Quickstart
 
@@ -156,7 +156,7 @@ On Windows, use the appropriate virtual environment activation command. The inte
 
 ### 2. Run interactive local chat with your own graph
 
-The original demo graph is excluded from this public edition. The historical command `npm run lambda:test` requires `packages/lambda/examples/unified_diabetes_graph.json` and will fail if that file is absent. A standalone synthetic browser demo is not yet provided.
+Interactive chat requires a compatible graph JSON and Gemini credentials. The original demo graph is not distributed in this public edition.
 
 Prepare a compatible graph JSON using authorized source material, following [the setup guide](docs/setup.md#optional-schema-v2-local-graph). Create `packages/lambda/.env` from its example and set `GEMINI_API_KEY` and `GEMINI_MODEL` to a model available to your account. Keep credentials out of frontend variables and version control.
 
@@ -191,7 +191,7 @@ For regression tests, frontend builds and experimental CDK packaging, see [setup
 ## Limitations, data and licensing
 
 - Research prototype; not clinically validated or intended for patient-specific decisions. Generated answers may contain unsupported claims.
-- Independent source review, gold evaluation, live Gemini/browser testing and production performance validation remain outstanding.
+- Software verification is offline; live-model, browser and clinical evaluation are outside the verified scope.
 - Cloud chat lacks a deployed graph provider and configured Gemini credentials. Schema-v2 Neptune import/export is blocked; browser upload is not implemented (HTTP 501).
 - The 2025 guideline PDFs, derived chunks, annotations and graphs, structured drug-label records and original team deliverables are excluded. Obtain source materials under the applicable publisher terms.
 - An [Apache-2.0 license file](LICENSE) is present, but rights over original team contributions, remaining fixtures and third-party material have not been fully confirmed. The code license does not grant rights to source materials. Verify permissions before redistribution or commercial use.

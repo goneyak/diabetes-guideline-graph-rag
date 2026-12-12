@@ -1,4 +1,4 @@
-# Verification and remaining limitations
+# Verification and research scope
 
 Public-edition audit snapshot: 2026-12-09, main commit `58c49b86c7285f9a37cdf0ab789470e8e27c9b74`. The original team repository and its historical audit are retained privately. This page distinguishes independently accessible public CI from historical research records.
 
@@ -19,6 +19,10 @@ All listed runs succeeded. The five initial public-edition checks ran on the ini
 
 [PR #5](https://github.com/goneyak/diabetes-guideline-graph-rag/pull/5), head `4d0ef276`, merged as `db8a883`, adds validation of schema-v2 mention evidence identity and a regression case. Offline regression ([48766188375](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188375)), CDK packaging/synth ([48766188343](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188343)), local cross-runtime integration ([48766188356](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188356)) and runtime installation ([48766188417](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48766188417)) all passed on the PR head. These are software checks, not a rerun of the original clinical benchmark.
 
+## December 12 documentation checkpoint
+
+Public PR #8 passed [offline regression 48767782065](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48767782065). Main `de012f2` passed [48911732401](https://github.com/goneyak/diabetes-guideline-graph-rag/actions/runs/48911732401). Its non-Markdown files match the tested PR #5 head.
+
 ## Research evidence
 
 - [Five-engine parser benchmark](a03-parser-benchmark-results.md): 120 completed extractions on 24 risk-enriched pages; identified symbol, layout and rotated-table problems. Completion and timing do not measure clinical accuracy.
@@ -30,15 +34,15 @@ All listed runs succeeded. The five initial public-edition checks ran on the ini
 
 The [original team benchmark](../README.md#original-team-research-2025) is reported separately in the README. No new clinical precision/recall/F1, retrieval hit rate, answer factuality, clinical utility, or production latency is claimed for the revised implementation.
 
-The research evidence above is historical: the source corpus and original review materials are not distributed in this edition. Counts are retained as research records, not independently reproduced public benchmarks.
+The research evidence above is historical: the source corpus and original review materials are not distributed in this edition. The counts describe the historical research runs; the public software checks use offline fixtures.
 
-## Remaining work
+## Deferred research and outstanding release conditions
 
 - Independent source review, gold labels, comparative retrieval and clinical answer evaluation.
 - Live model/cloud verification, dependency and secret review, and rendered browser acceptance.
 - A rights-cleared standalone demo and confirmed collaborator permission to publish and license shared code.
 
-## Repository hygiene and release blockers
+## Repository hygiene and release boundaries
 
 The public main tree at the snapshot contains 157 tracked files. The historical guideline PDFs, chunk and annotation data, drug-label corpus, historical generated graph and Gremlin artifacts, original team report and poster are not present in that tree. The sample graph CSV under `packages/lambda/examples/` still requires provenance confirmation. This inventory does not establish absence of restricted excerpts in other files, full-history cleanliness, or publication rights. The private historical archive is not public verification evidence. See [release plan](portfolio-release.md).
 

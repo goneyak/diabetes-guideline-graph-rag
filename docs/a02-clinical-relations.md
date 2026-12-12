@@ -1,4 +1,6 @@
-# A02-03: clinical relation containment
+# Clinical relation containment
+
+**Implemented retrieval safeguard.** This note explains why the runtime uses source passages instead of inferred clinical predicates.
 
 The legacy builder generated direct clinical predicates from entity-type pairs in a
 shared chunk. A mention is not a treatment, diagnostic, causal, or other clinical
@@ -17,11 +19,7 @@ Trade-offs: existing direct treatment/disease navigation is deliberately removed
 Exact entity matching and the limited legacy Chapter 5 corpus still restrict
 recall. The current budget skips oversized excerpts rather than truncating them.
 Drug label evidence retrieval, semantic relation extraction and independent clinical
-evaluation are deferred. The checked-in historical graph and deployed Neptune data
-are not regenerated or altered; other consumers (Neptune queries, frontend sample
-graphs) require separate audit before use. Local CSV input that lacks the typed
+evaluation are deferred. The historical graph and any previously loaded Neptune data were not regenerated. The public edition excludes the original graph; Neptune remains a separate experimental path. Local CSV input that lacks the typed
 structural schema is not accepted as clinical graph evidence.
 
-No clinical claim is considered verified by this change. Tests use synthetic
-negation/contraindication/conditional statements and a mocked model; actual clinical
-answer validity and recall remain unmeasured.
+Regression tests cover synthetic negation, contraindications and conditional statements with a mocked model. See [verification](verification.md) for test scope.

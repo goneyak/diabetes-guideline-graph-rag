@@ -1,5 +1,7 @@
 # Graph schema v2 and provenance
 
+**Implemented graph contract.** Schema v2 preserves structural relationships and their evidence records.
+
 The graph builder now uses a directed multigraph keyed by relation type. An edge
 represents one ordered (source, type, target) triple with a deterministic SHA-256
 ID and an array of distinct evidence records. Evidence IDs hash canonical JSON
@@ -18,14 +20,13 @@ ID; upstream label versions and source URLs are not present in this dataset.
 
 The JSON contract is {schema_version: 2, nodes: [...], edges: [...]}; edges
 retain source, target, type, weight and additionally have id and evidence.
-The existing local chat structural-edge filter and excerpt retrieval continue
-to work on the flat format. PR #34 subsequently checked local JSON-to-frontend API provenance with a synthetic PDF and mocked model. This does not establish live browser or Neptune parity.
+The local chat filter and excerpt retrieval operate on this flat format. Original-repository PR #34 tested JSON-to-frontend API provenance with a synthetic PDF and mocked model. Public PR #5 additionally verifies schema-v2 mention kind, chunk ID, source and provenance against the linked chunk before retrieval. See [verification](verification.md).
 Both Neptune JSON ingestion and the Gremlin exporter reject schema v2 until an
 adapter is tested. Historical schema v1 artifacts are not regenerated.
 
-Build to a new path only (from repository root):
+Build to a new path only using authorized annotation and structured drug files (from the repository root):
 
-    python packages/lambda/src/unified_graph_builder.py --chunks-dir datasets/chunks/diabetes_care --output /tmp/gpai-graph-v2.json
+    python packages/lambda/src/unified_graph_builder.py --chunks-dir /absolute/path/to/annotated-chunks --drug-file /absolute/path/to/drug-records.json --output /tmp/gpai-graph-v2.json
 
 For experimental A03 outputs, the chunks directory is the annotated directory.
 Manifest completeness/annotation quality must be verified independently before

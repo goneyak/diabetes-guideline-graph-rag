@@ -1,5 +1,7 @@
 # Clinical parser benchmark — observed results
 
+**Research record (2026).** Five-engine execution comparison on a fixed 24-page sample. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
+
 Run [47988386018](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/47988386018), artifact [16135287611](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/47988386018/artifacts/16135287611). All 120 extractions completed across the 24 risk-enriched pages. Versions are pinned in the benchmark workflow. Timings are from a single CI run.
 
 | Engine | Pages OK | Seconds | Characters |
@@ -32,16 +34,14 @@ No claim of a comprehensive 24-page clinical gold evaluation is made.
   places bibliography before other body text. A standalone heading is not
   sufficient to determine correct exclusion in arbitrary extracted order.
 
-## Decision
+## Decision at the time of the benchmark
 
 Do not replace the production parser on these results. No candidate passes
 the targeted symbol and rotated-table checks. V3 remains a baseline, not an
 approved production parser. Investigate font mapping and content direction
 before considering correction; never replace all dollar signs globally.
 Test rotation-normalized extraction using the same PDF bytes and explicitly
-review table headers/cells and comparison symbols. Docling is still untested.
-Run it separately in a reproducible environment before selecting the final
-hybrid parser. Full recommendation/reading-order gold metrics remain pending.
+review table headers/cells and comparison symbols. Docling had not yet been tested at this stage. Its subsequent [CPU pilot](docling-prose-candidates.md) and the final V8 decision are documented separately. Full recommendation/reading-order gold metrics remain pending.
 
 The follow-up diagnostics workflow inspects actual text line directions and
 font/character occurrences and tests a rotation-normalized single-page copy

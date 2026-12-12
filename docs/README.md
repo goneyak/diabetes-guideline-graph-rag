@@ -19,7 +19,7 @@
 
 ## Research records (historical)
 
-These notes document the parser iterations and exploratory modeling work. They are not the public runtime setup guide. Where early decisions differ from later ones, use the final V8 decision.
+These records describe sequential parser experiments and exploratory knowledge modeling. The final V8 decision supersedes earlier parser proposals. Use the setup guide for the supported public runtime.
 
 | Topic | Documents |
 | --- | --- |
@@ -36,4 +36,4 @@ These notes document the parser iterations and exploratory modeling work. They a
 - [Portfolio release and evaluation plan](portfolio-release.md) — rights review and deferred research proposals
 - [Archived workflow definitions](research-workflows/README.md) — inactive corpus-dependent experiments
 
-Original 2025 study results are summarized in the [project README](../README.md#original-team-research-2025). Clinical source files and the original team deliverables are retained outside the public code edition.
+The original 2025 study results and individual contribution are summarized in the [project README](../README.md#original-team-research-2025). Clinical source files and the original team deliverables are retained outside the public code edition.

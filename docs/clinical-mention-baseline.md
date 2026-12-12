@@ -1,6 +1,8 @@
 # Local entity extraction baseline (research only)
 
-PR #22 merged; real source review remains 0/50. This PR implements a
+**Research record (2026).** A frozen rule-based baseline for a potential independently reviewed mention evaluation.
+
+Original-repository PR #22 introduced a
 zero-dependency dictionary/regular-expression baseline, not a trained
 NER model. No external inference or GPU. All 12 types and the limited
 lexicon are frozen for this baseline. Some types have no rules yet;
@@ -21,8 +23,7 @@ PENDING is never treated as negative. Exact typed-span micro and
 per-type precision, recall and F1; undefined ratios are null. Synthetic
 tests demonstrate metric correctness, not real accuracy.
 
-First complete the source-fidelity review in the PR #21 CSV, following
-the PR #22 gate. Then annotate accepted chunks independently in the blank
+For a separately approved evaluation, complete the source-fidelity review using the [pilot gate](pilot-review-gate.md). The original 50-item packet was pending. Then annotate accepted chunks independently in the blank
 gold JSON template, using the chunk ID and original text from the pilot
 packet. See TYPES in clinical_mentions.py. Mark each accepted chunk
 COMPLETE only after checking all entity mentions. Reject uncertain source
@@ -37,8 +38,4 @@ from the actual immutable source packet and CSV. No predictions are
 permitted while source review is pending. This is research-only; no graph
 promotion. CI verifies synthetic offsets/metrics and real pending block.
 
-Next compare a locally runnable pretrained biomedical NER (disease and
-medication benchmark first) against the same gold spans; choose a model
-after checking license, CPU runtime and supported label mapping.
-Do not assume an external model covers all 12 categories. Keep the
-existing V8 parser and full-corpus gate unchanged.
+A possible future comparison would use a locally runnable biomedical NER against the same gold spans, with license, runtime and label mapping reviewed in advance. The current portfolio retains the baseline without further model development.

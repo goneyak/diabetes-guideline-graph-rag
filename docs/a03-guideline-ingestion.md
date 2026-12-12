@@ -1,13 +1,13 @@
-# A03 — Guideline ingestion remediation
+# Guideline ingestion: initial remediation
 
 **Historical remediation note (initial ingestion baseline).** For the current V8 research decision, see [V8 primary extraction](v8-primary-extraction-pilot.md). The historical notebook is retained privately for audit evidence. Do not treat its saved
-outputs as a reproducible build. The replacement ingestion entry point is
+outputs as a reproducible build. The supported ingestion entry point is
 `packages/lambda/src/guideline_ingestion.py`.
 
 From the repository root (Python 3.12, install requirements from packages/lambda/src/requirements.txt in an isolated environment; preparation uses PyMuPDF and does not use AWS):
 
 ```bash
-python packages/lambda/src/guideline_ingestion.py prepare --output-dir /tmp/gpai-a03-v1
+python packages/lambda/src/guideline_ingestion.py prepare --input-dir /absolute/path/to/authorized-pdfs --output-dir /tmp/gpai-research
 python -m unittest discover -s packages/lambda/tests -p 'test_guideline_ingestion.py'
 ```
 
@@ -19,7 +19,7 @@ This original remediation note describes the initial baseline; the later V8 layo
 The example below requires authorized source PDFs, completed layout review, the matching manifest digest, and a reviewed dataset packet. Annotation calls Bedrock and may incur charges; it is not part of the current portfolio scope. Use AWS's normal credential chain and an accessible Anthropic Bedrock model ID only for separately approved research:
 
 ```bash
-python packages/lambda/src/guideline_ingestion.py annotate --output-dir /tmp/gpai-a03-v1 --model-id YOUR_MODEL_ID --reviewed-manifest-sha256 REVIEWED_MANIFEST_SHA256
+python packages/lambda/src/guideline_ingestion.py annotate --input-dir /absolute/path/to/authorized-pdfs --output-dir /tmp/gpai-research --model-id YOUR_MODEL_ID --reviewed-manifest-sha256 REVIEWED_MANIFEST_SHA256
 ```
 
 Annotation uses a document-evidence classification prompt (not a user-query

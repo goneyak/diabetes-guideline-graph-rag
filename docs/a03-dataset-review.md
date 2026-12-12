@@ -1,15 +1,17 @@
-# A03 dataset review and regeneration gate
+# Dataset review and annotation gate
 
-PR #7 real corpus CI ([run](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/47986556516)):
+**Research record (2026).** The figures below describe an early corpus run; they are not current V8 inventory counts. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
+
+Original-repository PR #7 real-corpus CI ([run](https://github.com/goneyak/graph-rag-llm-diabetes/actions/runs/47986556516)):
 17 PDF files, 323 pages, 983 candidate chunks, 661 recommendation candidates,
 65 table candidates, 727557 excluded reference characters, zero empty pages.
 These are extraction results, not verified clinical coverage. 318 pages were
 flagged for column reading order, 16 for undetected tables despite a caption.
 
-Run from repository root with a fresh output directory:
+For separately authorized corpus research, run from the repository root with a fresh output directory:
 
-    python packages/lambda/src/guideline_ingestion.py prepare --output-dir /tmp/gpai-review
-    python packages/lambda/src/dataset_review.py --output-dir /tmp/gpai-review
+    python packages/lambda/src/guideline_ingestion.py prepare --input-dir /absolute/path/to/authorized-pdfs --output-dir /tmp/gpai-review
+    python packages/lambda/src/dataset_review.py --input-dir /absolute/path/to/authorized-pdfs --output-dir /tmp/gpai-review
 
 The review packet binds PDF bytes, manifest, page layout file hashes and prompt.
 It verifies exact extracted-body character coverage (whitespace gaps permitted),

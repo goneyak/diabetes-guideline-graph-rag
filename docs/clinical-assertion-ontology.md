@@ -1,7 +1,7 @@
-# Clinical assertion ontology v2 — seven agreed design decisions
+# Clinical assertion ontology — seven design decisions
 
 **Exploratory research extension (December 2026).** The seven modeling principles define a candidate schema, not a clinical knowledge graph or approved extraction dataset.
-V1 entity baseline and gold format remain frozen for reproducibility.
+The [V1 mention baseline](clinical-mention-baseline.md) and gold format remain frozen for reproducibility.
 V2 is an additive assertion-candidate schema with 13 mention types.
 
 | Decision | Design | Focused source |
@@ -29,7 +29,7 @@ alone always suffices, nor a mandatory failure criterion.
 
 The seven hand-authored design fixtures are grounded to the frozen real
 pilot and verified in CI, not an automatically extracted comprehensive
-annotation set. They are Silver candidates, NOT a gold benchmark.
+annotation set. They are Silver design cases, distinct from independently reviewed gold labels.
 Schema validation guards exact spans, references, missing grades where
 provided, review status and ordering cycles; it is not a clinical reviewer.
 No clinical graph writes, no paid API, no changes to V8 or the prior

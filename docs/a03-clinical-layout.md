@@ -1,9 +1,11 @@
-# A03: clinical document layout preparation (v3)
+# Clinical document layout preparation (V3)
 
-Use a fresh output directory. Install the pinned PyMuPDF version used by CI:
+**Research record (2026).** V3 introduced layout-aware candidates and the manifest review gate. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
+
+The following commands illustrate the preparation interface. Current code uses V8; use a fresh output directory and authorized source files. The pinned PyMuPDF version is:
 
     python -m pip install pymupdf==1.26.5
-    python packages/lambda/src/guideline_ingestion.py prepare --output-dir /tmp/gpai-layout-audit
+    python packages/lambda/src/guideline_ingestion.py prepare --input-dir /absolute/path/to/authorized-pdfs --output-dir /tmp/gpai-layout-audit
     python packages/lambda/tests/report_layout_corpus.py /tmp/gpai-layout-audit
 
 The manifest keeps page-bounded exact extracted text offsets, candidate recommendation
@@ -26,4 +28,4 @@ error prints the SHA-256 for the current manifest. After independently approving
 the layout (or correcting the parser and regenerating), use the existing annotate
 command with --reviewed-manifest-sha256 HASH. This is an explicit review gate,
 not an automated quality certification. No paid API is invoked by CI.
-A03-04/05 remain partial until clinical layout review is completed.
+Clinical layout review remains a prerequisite to annotation, rather than a task in the current portfolio.

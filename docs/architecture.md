@@ -1,6 +1,6 @@
 # System architecture
 
-[README](../README.md) · [Setup](setup.md) · [Verification](verification.md)
+[Project overview](../README.md) · [Setup](setup.md) · [Verification](verification.md) · [Documentation index](README.md)
 
 ## 1. Separate research, local runtime and cloud paths
 
@@ -38,7 +38,7 @@ flowchart TD
     end
 ```
 
-There is **no implemented connection from the deployed chat Lambda to Neptune**. Do not infer one from the presence of both CDK stacks. Schema v2 is not supported by the Neptune loader. The local runtime uses a flat in-memory graph, not vector search or a remote graph database.
+The experimental chat Lambda has no configured Neptune graph provider. Do not infer one from the presence of both CDK stacks. Schema v2 is not supported by the Neptune loader. The local runtime uses a flat in-memory graph, not vector search or a remote graph database.
 
 ## 2. Local graph contract
 
@@ -52,7 +52,7 @@ There is **no implemented connection from the deployed chat Lambda to Neptune**.
 
 `CONTAINS` links Document → Chunk; `MENTIONS` links Chunk → typed Entity. Historical filename-only provenance is marked explicitly when rebuilding from legacy annotations. Drug-label section records remain distinct from guideline mentions; drug retrieval is not enabled in chat. Clinical assertion candidates are separate, review-required structures, not automatic clinical predicates.
 
-The runtime uses a conservative safe graph view. Only supported structural or typed drug-label-section edges are exposed; guideline context uses eligible mentions and a unique document source. Malformed v2 mention evidence and conflicting source/hash information are excluded. Excerpts are ranked by distinct matched entities and stable chunk ID, bounded to eight chunks and 12,000 source characters by default without truncating individual excerpts. This is a deterministic retrieval heuristic, not a validated relevance ranking.
+The runtime uses a conservative safe graph view. Only supported structural or typed drug-label-section edges are exposed; guideline context uses eligible mentions and a unique document source. Schema-v2 mentions must carry eligible evidence whose kind, chunk ID, source and provenance match the linked chunk; conflicting document hashes are excluded. Excerpts are ranked by distinct matched entities and stable chunk ID, bounded to eight chunks and 12,000 source characters by default without truncating individual excerpts. This is a deterministic retrieval heuristic, not a validated relevance ranking.
 
 ## 3. API contract
 

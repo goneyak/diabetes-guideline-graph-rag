@@ -1,4 +1,6 @@
-# A03.8.1 — Clinical layout quality audit
+# Clinical layout quality audit (V3)
+
+**Research record (2026).** Baseline defect discovery, December 8, 2026. The targeted repairs are documented separately. See the [final V8 decision](v8-primary-extraction-pilot.md) for the retained research baseline.
 
 Date: 2026-12-08. Audit target: PR #8 CI artifact 16135059317, run
 47987179291. Manifest canonical SHA-256:
@@ -41,7 +43,7 @@ Published cross-checks:
 - https://sentucuman.com.ar/docs/14ADA2025.pdf (rendered pages 2–4)
 - https://diabetesjournals.org/care/article-pdf/48/Supplement_1/S59/791510/dc25s004.pdf
 
-## Remediation order
+## Remediation plan at the time of the audit
 
 1. Extract page spans with font, direction and coordinates; distinguish body,
    recommendation boxes, tables and margin artifacts. Compare extracted glyphs
@@ -59,5 +61,4 @@ Published cross-checks:
    rates only after a defined labeled sample.
 6. Pilot annotation only after reviewed evidence exists; no paid call yet.
 
-The existing 983 candidates are not a production-ready dataset. Do not approve
-the review CSV or perform full annotation based solely on this report.
+The 983 V3 candidates were a diagnostic corpus. Later parser changes do not replace the source-review requirement.

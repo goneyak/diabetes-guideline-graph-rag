@@ -1,4 +1,6 @@
-# A03-18 — bibliography boundary detection
+# Bibliography boundary detection (V8)
+
+**Research record (2026).** V8 retained conservative bibliography boundary candidates and source offsets.
 
 V7 main CI passed (47992304953). Inspection of the actual V7 artifact
 16137334128 showed three standalone References matches in Chapter 4:
@@ -19,7 +21,7 @@ entry numbers and classification. The full layout retains the original
 text, including the excluded bibliography. Review packet generation
 recomputes the boundary and checks the recorded evidence and cutoff.
 
-CI requires the exact 16 previous boundary offsets to stay unchanged,
+The original corpus regression required the exact 16 previous boundary offsets to stay unchanged,
 and Chapter 4 to start exclusion at p20 offset 4613, excluding 67,078
 characters while preserving all earlier pages, including table headers.
 The 16 baseline offsets are regression fixtures, not independently

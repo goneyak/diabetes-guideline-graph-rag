@@ -1,5 +1,7 @@
 # Entity identity and quality controls
 
+**Implemented knowledge-modeling safeguard.** Identity normalization and query expansion are separate operations.
+
 Lexical identity v1 hashes the full type and normalized text. NFC and whitespace
 normalization preserve punctuation, full length and numeric values. ASCII case
 folding is limited to named categories; quantity/attribute values and medication
@@ -22,5 +24,4 @@ as retrieval anchors. Older graph exports lack these flags. The checks are
 heuristic, not proof of clinical validity. Regenerate into a fresh directory
 because the ingestion version and annotation configuration changed.
 
-No real-data annotation, ontology adjudication or graph promotion is performed
-by this PR. Existing artifacts and archive are unchanged.
+The change preserves existing artifacts and does not promote new annotations into the runtime graph. See [graph provenance](a02-graph-provenance.md) for the rebuild contract.

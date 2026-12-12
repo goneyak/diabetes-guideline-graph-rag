@@ -1,4 +1,4 @@
-# Setup Guide
+# Local setup and verification
 
 This guide covers local setup for the Graph-RAG diabetes prototype monorepo.
 
@@ -7,7 +7,7 @@ This guide covers local setup for the Graph-RAG diabetes prototype monorepo.
 - Node.js 22 (frontend and CDK CI)
 - npm 9+
 - Python 3.12 (supported local CI runtime)
-- AWS CLI configured (for deploy only)
+- AWS CLI and credentials only for separately authorized cloud experiments
 
 ## 2. Initialize Environment Files
 
@@ -64,7 +64,7 @@ npm --prefix packages/infrastructure run build
 npm run synth
 ```
 
-Rebuild the Lambda assets after runtime source/dependency changes. Generated assets are ignored by Git; synthesis fails rather than using an unbundled source directory. The backend-only CI checks real packaged SDK imports and CDK synthesis. Cloud deployment is NOT validated or recommended yet: the chat Lambda has no deployed graph provider or configured Gemini credential, the v2 Neptune adapter is blocked, and live engine/authentication compatibility is unverified. No AWS resources are created by the CI.
+Rebuild the Lambda assets after runtime source/dependency changes. Generated assets are ignored by Git; synthesis fails rather than using an unbundled source directory. The backend-only CI checks real packaged SDK imports and CDK synthesis. Cloud deployment remains experimental: the chat Lambda has no deployed graph provider or configured Gemini credential, the v2 Neptune adapter is blocked, and live engine/authentication compatibility is unverified. No AWS resources are created by the CI.
 
 ## 7. Useful Commands
 
@@ -89,7 +89,7 @@ The environment loader no longer prints variable values or command arguments. If
 
 The frontend requires an explicit, full chat endpoint URL. A build-time `REACT_APP_API_ENDPOINT` overrides runtime configuration; otherwise `/runtime-config.json` is used. Local development uses `http://localhost:3001/api/chat`; a non-loopback page cannot use a loopback endpoint, and remote endpoints must use HTTPS. For a cloud build, omit the local build-time override so deployment runtime configuration can be used. No request is sent if configuration is absent/invalid. Use only trusted configuration and never enter identifiable patient data. The UI distinguishes 502 model errors and 503 service unavailability from a successful answer with insufficient evidence.
 
-Graph records are rendered as React text, preserving original node/edge attributes for inspection. Source links are restricted to local chapter PDFs through explicit graph document provenance, not inferred from arbitrary chunk IDs. The upload screen is reference-only because no real browser ingestion endpoint exists; the local endpoint explicitly returns HTTP 501 rather than simulating upload success. Sample graph relationships are synthetic structural examples, not clinical claims.
+Graph records are rendered as React text, preserving original node/edge attributes for inspection. Source links are restricted to local chapter PDFs through explicit graph document provenance, not inferred from arbitrary chunk IDs. The upload screen is reference-only because no real browser ingestion endpoint exists; the local endpoint explicitly returns HTTP 501 rather than simulating upload success. The small legacy sample graphs illustrate graph file formats; they are not clinical evidence or an approved Q&A corpus.
 
 Only public `REACT_APP_*` dotenv settings are passed from the frontend file; root dotenv values are not copied wholesale or printed. Do not place secrets in public frontend variables. Run `CI=true npm --prefix packages/frontend test -- --watchAll=false --runInBand` and `npm --prefix packages/frontend run build` for offline frontend validation. Real cloud/Gemini/Neptune and browser end-to-end behavior remain unverified.
 
